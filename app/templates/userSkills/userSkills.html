@@ -1,0 +1,48 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        User Skill Management
+    </div>
+    <div class="addSearch">
+        <a href="{{ url_for('user_skill_form', action='add') }}?email={{ email }}" class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Skill Version</th>
+            <th>Proficiency</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for skill in skills%}
+            <tr>
+                <td>
+                    {{skill.skill_version}}
+                </td>
+                <td>
+                    {{skill.proficiency}}
+                </td>
+                <td>
+                    <a href="{{ url_for('user_skill_form',action='edit') }}?email={{ skill.email }}&version={{skill.skill_version}}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

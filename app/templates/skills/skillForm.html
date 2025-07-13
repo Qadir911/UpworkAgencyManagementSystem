@@ -1,0 +1,53 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        {% if action == 'add' %}
+        Add Skill
+        {% else %}
+        Update Skill
+        {% endif %}
+    </div>
+    
+</div>
+<div >
+    <form class="form"
+        hx-post = "{{url_for('submit_skill',action=action)}}"
+        hx-target="#form-result"
+        hx-swap="innerHTML">
+        <div>
+            <div>
+                 <label>Skill Version</label>
+                <input type="text" name="skill_version"  id="skill_version" value="{{skill.skill_version if action=='edit' else '' }}"/>
+                <p id="skill_version_error" class="error"></p>
+            </div>
+
+            <div>
+                <label>Category</label>
+                <input type="text" name="category" id="category" value="{{ skill.category if action=='edit' else '' }}"/>
+                <p id="category_error" class="error"></p>
+            </div>
+        </div>
+        <div>
+            <div>
+                <label>Sub Category</label>
+                <input type="text" name="sub_category" id="sub_category" value="{{skill.sub_category if action=='edit' else '' }}"/>
+                <p id="sub_category_error" class="error"></p>
+            </div>
+            
+        </div>
+        
+        <div>
+            <button class="button" type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+<div id="form-result"></div>
+
+<script src="https://unpkg.com/htmx.org@1.9.2"></script>
+
+<script src="{{ url_for('static', filename='js/skillForm.js') }}" defer></script>
+
+
+{% endblock %}

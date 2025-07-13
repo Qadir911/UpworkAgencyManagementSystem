@@ -1,0 +1,52 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Skill Directory Management
+    </div>
+    <div class="addSearch">
+        <a href="{{ url_for('skill_form', action='add') }}" class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Skill Version</th>
+            <th>Category</th>
+            <th>Sub Category</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for skill in skills%}
+            <tr>
+                <td>
+                    {{skill.skill_version}}
+                </td>
+                <td>
+                    {{skill.category}}
+                </td>
+                <td>
+                    {{skill.sub_category}}
+                </td>
+                <td>
+                    <a href="{{ url_for('skill_form', action='edit') }}?skill_version={{ skill.skill_version }}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
