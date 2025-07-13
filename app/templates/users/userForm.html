@@ -85,7 +85,8 @@
                 <select id="manager_email" name="manager_email">
                     {% for member in all_users %}
                     <option value="{{member.email}}" 
-                    {% if user and user.manager_email == member.email %}selected{% endif %}>
+                    {% if user and user.manager_email == member.email %}selected{% endif %}
+                    >
                         {{member.first_name}}
                     </option>
                     {% endfor %}

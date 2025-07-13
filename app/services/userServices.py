@@ -120,3 +120,36 @@ def get_user_by_email(email):
     finally:
         cursor.close()
         connection.close()
+
+
+def get_user_by_role():
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        query = "SELECT * FROM user WHERE email In (Select user_email FROM relationships WHERE role = %s)"
+        cursor.execute(query,('Team Member',))
+
+        rows = cursor.fetchall()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+
+        users = []
+
+        for row in rows:
+            user_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                user_dict[column_name] = values
+            users.append(user_dict)
+        
+        print(users,"dbrole")
+        return users
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()

@@ -145,14 +145,6 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('connects_balance_error').textContent = '';
         }
 
-        //manager_email validation
-        if(manager_email==''){
-            document.getElementById('manager_email_error').textContent = 'Manager Email is required';
-            valid = false;
-        }
-        else{
-            document.getElementById('manager_email_error').textContent = '';
-        }
 
         //role
         if(role==''){

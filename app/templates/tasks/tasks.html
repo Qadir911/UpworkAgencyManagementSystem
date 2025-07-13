@@ -1,0 +1,62 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Task Management
+    </div>
+    <div class="addSearch">
+        <a href=
+        "{{ url_for('task_form', action='add') }}" 
+        class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Job Id</th>
+            <th>Assigned To</th>
+            <th>Deadline Date</th>
+            <th>Completed Date</th>
+            <th>Priority</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>
+                    {{task.job_id}}
+                </td>
+                <td>
+                    {{task.assigned_to_email}}
+                </td>
+                <td>
+                    {{task.deadline_datetime}}
+                </td>
+                <td>
+                    {{task.completed_datetime}}
+                </td>
+                <td>
+                    {{task.priority}}
+                </td>
+                <td>
+                    <a href="{{ url_for('task_form', action='edit') }}?email={{ task.email }}&job_id={{task.job_id}}&created_datetime={{task.job_created_datetime}}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

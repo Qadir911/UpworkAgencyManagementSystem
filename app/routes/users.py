@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request,make_response,url_for
+from flask import Flask, redirect, render_template, request,make_response, session,url_for
 from app import app
 from app.models.db import get_db_connection
 from app.services.userServices import create_user,get_users,get_user_by_email,edit_user
@@ -56,10 +56,15 @@ def submit_user(action):
         
         }
 
+        if request.form.get('manager_email') == '':
+            manager = request.form.get('email')
+        else:
+            manager = request.form.get('manager_email') 
+
         relationship_data = {
             'user_email' : request.form.get('email'),
             'status': request.form.get('status'),
-            'manager_email':request.form.get('manager_email'),
+            'manager_email':manager ,
             'role': request.form.get('role')
         }
 
