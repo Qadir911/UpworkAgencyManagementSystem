@@ -2,12 +2,12 @@ from flask import Flask, render_template, request,make_response,url_for
 from app import app
 from app.models.db import get_db_connection
 from app.services.userServices import create_user,get_users,get_user_by_email,edit_user
+from app.services.relationshipServices import create_relationship, edit_relationship, get_user_relationship
 
 @app.route('/users',methods=["GET"])
 def users():
     try:
         users = get_users()
-        print(users)
         return render_template("users/users.html",users = users)
     except Exception as e:
         print("Error: ", e)
@@ -15,8 +15,10 @@ def users():
 
 @app.route('/user-form/<action>',methods=["GET"])
 def user_form(action):
+    users = get_users()
+    
     if action == 'add':
-        return render_template("users/userForm.html",action=action)
+        return render_template("users/userForm.html",action=action,all_users=users)
     elif action == 'edit':
 
         email = request.args.get('email')
@@ -25,10 +27,18 @@ def user_form(action):
         
         user = get_user_by_email(email)
 
+        relationship = get_user_relationship(email)
+        print(relationship,"rel")
+
+        if(relationship):
+            user['manager_email'] = relationship['manager_email']
+            user['role'] = relationship['role']
+            user['status'] = relationship['status']
+
         if not user:
             return render_template('404.html')
         
-        return render_template("users/userForm.html",action=action,user = user)
+        return render_template("users/userForm.html",action=action,user = user,all_users=users)
     
 @app.route('/submit-user/<action>',methods=["POST"])
 def submit_user(action):
@@ -42,15 +52,27 @@ def submit_user(action):
         'title' : request.form.get('title'),
         'hourly_rate' : request.form.get('hourly_rate'),
         'milestone_rate' : request.form.get('milestone_rate'),
-        'connects_balance' : request.form.get('connects_balance')
+        'connects_balance' : request.form.get('connects_balance'),
+        
         }
 
-        print(user_data)
+        relationship_data = {
+            'user_email' : request.form.get('email'),
+            'status': request.form.get('status'),
+            'manager_email':request.form.get('manager_email'),
+            'role': request.form.get('role')
+        }
+
+        print(relationship_data,"rel")
 
         if action=='add':
             create_user(user_data)
+            create_relationship(relationship_data)
+
         elif action=='edit':
             edit_user(user_data)
+            edit_relationship(relationship_data)
+
         else:
             return render_template('404.html')
 

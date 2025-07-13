@@ -163,7 +163,7 @@ body{
     width: 100%;
     border-spacing: 0;
 }
-.mainTable tablt tbody tr{
+.mainTable table tbody tr{
     border-radius: 8px;
 }
 .mainTable table tbody tr:nth-child(even){
@@ -221,6 +221,10 @@ body{
     padding: 8px;
     border-radius: 8px;
 }
-option{
-    background-color: #DCF2F1;
+.status{
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: none;
+    border: 1px solid  #365486;
 }

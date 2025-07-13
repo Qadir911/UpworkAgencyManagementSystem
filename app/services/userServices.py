@@ -87,7 +87,6 @@ def get_users():
                 user_dict[column_name] = values
             users.append(user_dict)
 
-        print(users)
         return users
     except Exception as e:
         print("Error fetching data from DB: ",e)
@@ -115,7 +114,6 @@ def get_user_by_email(email):
             values = row[index]
             user[column_name] = values
 
-        print(user)
         return user
     except Exception as e:
         print("Error fetching data from DB: ",e)
