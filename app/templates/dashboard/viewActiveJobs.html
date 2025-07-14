@@ -1,0 +1,48 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Active Jobs
+    </div>
+    <div class="addSearch">
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Title</th>
+            <th>Stage</th>
+            <th>Status</th>
+            <th>Deadline</th>
+
+        </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs%}
+            <tr>
+                <td>
+                    {{job.title}}
+                </td>
+                <td>
+                    {{job.stage}}
+                </td>
+                <td>
+                    {{job.status}}
+                </td>
+                 <td>
+                    {{job.deadline}}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Jobs Management
+    </div>
+    <div class="addSearch">
+        <a href="{{ url_for('job_form', action='add') }}" class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Title</th>
+            <th>Deadline</th>
+            <th>Stage</th>
+            <th>Feasibility Score</th>
+            <th>Status</th>
+            <th>Edit</th>
+
+        </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs%}
+            <tr>
+                <td>
+                    {{job.title}}
+                </td>
+                <td>
+                    {{job.deadline}}
+                </td>
+                <td>
+                    {{job.stage}}
+                </td>
+                <td>
+                    {{job.feasibility_score}}
+                </td>
+                <td>
+                    {{job.status}}
+                </td>
+                <td>
+                    <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

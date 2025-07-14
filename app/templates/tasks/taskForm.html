@@ -1,0 +1,110 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        {% if action == 'add' %}
+        Add Task
+        {% else %}
+        Update Task
+        {% endif %}
+    </div>
+    
+</div>
+<div >
+    <form class="form"
+        hx-post = "{{url_for('submit_task',action=action)}}"
+        hx-target="#form-result"
+        hx-swap="innerHTML">
+
+        
+        <div>
+            <div>
+                <label for="assigned_to_email">Assigned To</label>
+                <select id="assigned_to_email" name="assigned_to_email">
+                    {% for member in all_users %}
+                    <option value="{{member.email}}" 
+                    {% if task and task.assigned_to_email == member.email %}selected {% endif %}>
+                        {{member.first_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <p id="assigned_to_email_error" class="error"></p>
+            </div>
+            
+            <div>
+                 <label for="job_id">Associated Job</label>
+                <select id="job_id" name="job_id">
+                    {% for job in jobs %}
+                    <option value="{{job.job_id}}" 
+                    {% if task and task.job_id == job.job_id %}selected{% endif %}>
+                        {{job.title}}
+                    </option>
+                    {% endfor %}
+                </select>
+                <p id="job_id_error" class="error"></p>
+            </div>
+            
+        </div>
+        
+        <div>
+
+            <div>
+                <label>Deadline Datetime</label>
+                <input type="datetime-local" name="deadline_datetime" id="deadline_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}"/>
+                <p id="deadline_datetime_error" class="error"></p>
+            </div>
+            
+            <div>
+                <label>Completed Datetime</label>
+                <input type="datetime-local" name="completed_datetime" id="completed_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}"/>
+                <p id="completed_datetime_error" class="error"></p>
+            </div>
+
+        </div>
+
+        <div>
+            
+            <div>
+                <label for="priority">Prirority</label>
+                <select id="priority" name="priority">
+                    <option value="Low" {% if task and task.priority == "Low" %}selected{% endif %}>Low</option>
+                    <option value="Mideum" {% if task and task.priority == "Mid" %}selected{% endif %}>Mideum</option>
+                    <option value="High" {% if task and task.priority == "High" %}selected{% endif %}>High</option>
+                </select>
+                <p id="priority_error" class="error"></p>
+            </div>
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Pending" {% if task and task.status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="In Progress" {% if task and task.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                    <option value="Complete" {% if task and task.status == "Complete" %}selected{% endif %}>Complete</option>
+                </select>
+                <p id="status_error" class="error"></p>
+            </div>
+           
+        </div>
+
+        <div>
+            <div>
+                <label>Description</label>
+                <textarea name="description" id="description">{{ task.description if action=='edit' else '' }}</textarea>
+                <p id="description_error" class="error"></p>
+            </div>
+            
+        </div>
+
+        <div>
+            <button class="button" type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+<div id="form-result"></div>
+
+<script src="https://unpkg.com/htmx.org@1.9.2"></script>
+
+<script src="{{ url_for('static', filename='js/taskForm.js') }}" defer></script>
+
+
+{% endblock %}

@@ -9,7 +9,8 @@ document.addEventListener('DOMContentLoaded',function(){
          'title',
          'hourly_rate',
          'milestone_rate',
-         'connects_balance'
+         'connects_balance',
+         'manager_email',
     ]
 
     fields.forEach(field=>{
@@ -37,6 +38,8 @@ document.addEventListener('DOMContentLoaded',function(){
         const hourly_rate = document.getElementById('hourly_rate').value;
         const milestone_rate = document.getElementById('milestone_rate').value;
         const connects_balance = document.getElementById('connects_balance').value;
+        const manager_email = document.getElementById('manager_email').value;
+        const role = document.getElementById('role').value;
 
 
         const numberPatternRegex = /\d/;
@@ -90,7 +93,7 @@ document.addEventListener('DOMContentLoaded',function(){
             valid = false;
         }
         else{
-            document.getElementById('email_error').textContent = '';
+            document.getElementById('contact_error').textContent = '';
         }
 
         //upwork_profile validation
@@ -116,7 +119,7 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
         //hourly_rate validation
-        if(hourly_rate <=0){
+        if(parseFloat(hourly_rate) <=0){
             document.getElementById('hourly_rate_error').textContent = 'Hourly rate is required';
             valid = false;
         }
@@ -125,7 +128,7 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
         //mileston_rate validation
-        if(milestone_rate <=0){
+        if(parseFloat(milestone_rate) <=0){
             document.getElementById('milestone_rate_error').textContent = 'Milestone rate is required';
             valid = false;
         }
@@ -134,7 +137,7 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
         //connects_balance validation
-        if(connects_balance <=0){
+        if(parseInt(connects_balance) <=0){
             document.getElementById('connects_balance_error').textContent = 'Connects Balance is required';
             valid = false;
         }
@@ -142,11 +145,39 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('connects_balance_error').textContent = '';
         }
 
+
+        //role
+        if(role==''){
+            document.getElementById('role_error').textContent = 'Role is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('role_error').textContent = '';
+        }
+
+
         console.log(valid,"valid");
         if(!valid){
             event.preventDefault();
         }
     })
 
+    let button = document.getElementById("statusButton")
+    let status = document.getElementById('status')
+
+    button.addEventListener('click',function(event){
+        event.preventDefault()
+
+        if(status.value == 'Active'){
+            status.value = 'Inactive';
+            button.textContent = 'Activate';
+        }
+        else{
+            status.value = 'Active';
+            button.textContent = 'Deactivate';
+        }
+    })
+
 
 })
+
