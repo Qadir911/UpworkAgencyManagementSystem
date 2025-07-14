@@ -66,15 +66,24 @@
         <div>
             
             <div>
-                 <label>Priority</label>
-                <input type="text" name="priority"  id="priority" value="{{task.priority if action=='edit' else '' }}"/>
+                <label for="priority">Prirority</label>
+                <select id="priority" name="priority">
+                    <option value="Low" {% if task and task.priority == "Low" %}selected{% endif %}>Low</option>
+                    <option value="Mideum" {% if task and task.priority == "Mid" %}selected{% endif %}>Mideum</option>
+                    <option value="High" {% if task and task.priority == "High" %}selected{% endif %}>High</option>
+                </select>
                 <p id="priority_error" class="error"></p>
             </div>
             <div>
-                <label>Owner Email</label>
-                <input type="email" name="owner_email" id="owner_email" value="{{task.owner_email if action=='edit' else '' }}"/>
-                <p id="owner_error_error" class="error"></p>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Pending" {% if task and task.status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="In Progress" {% if task and task.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                    <option value="Complete" {% if task and task.status == "Complete" %}selected{% endif %}>Complete</option>
+                </select>
+                <p id="status_error" class="error"></p>
             </div>
+           
         </div>
 
         <div>
@@ -83,6 +92,7 @@
                 <textarea name="description" id="description">{{ task.description if action=='edit' else '' }}</textarea>
                 <p id="description_error" class="error"></p>
             </div>
+            
         </div>
 
         <div>

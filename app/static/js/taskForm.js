@@ -5,7 +5,9 @@ document.addEventListener('DOMContentLoaded',function(){
          'created_datetime',
          'priority',
          'assigned_to_email',
-         'description'
+         'description',
+         'status',
+         'deadline_datetime',
     ]
 
     fields.forEach(field=>{
@@ -19,31 +21,26 @@ document.addEventListener('DOMContentLoaded',function(){
         }
     })
 
-    form.addEventListener('htmx:configRequest',function(event){
+    form.addEventListener('htmx:beforeRequest',function(event){
 
         let valid = true;
 
-        const emailPatternRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
         //getting form values
-        const owner_email = document.getElementById('owner_email').value.trim();
+        const status = document.getElementById('status').value.trim();
         const deadline_datetime = document.getElementById('deadline_datetime').value.trim();
         const job_id = document.getElementById('job_id').value.trim();
         const priority = document.getElementById('priority').value.trim();
         const assigned_to_email = document.getElementById('assigned_to_email').value.trim();
         const description = document.getElementById('description').value.trim();
 
-        if(owner_email == ''){
-            document.getElementById('owner_email_error').textContent = 'Email is required';
-            valid = false;
-        }
-        else if(!emailPatternRegex.test(owner_email)){
-            document.getElementById('owner_email_error').textContent = 'Email must contain a valid format';
+        if(status == ''){
+            document.getElementById('status_error').textContent = 'Status is required';
             valid = false;
         }
         else{
-            document.getElementById('owner_email_error').textContent = '';
+            document.getElementById('status_error').textContent = '';
         }
+
         
         if(deadline_datetime == ''){
             document.getElementById('deadline_datetime_error').textContent = 'Deadline date is required';

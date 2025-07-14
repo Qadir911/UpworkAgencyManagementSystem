@@ -4,6 +4,7 @@ from app.models.db import get_db_connection
 from app.services.taskServices import create_task,get_tasks,edit_task,get_task
 from app.services.jobServices import get_jobs
 from app.services.userServices import get_user_by_role
+from app.services.projectServices import get_project_by_job_id
 from datetime import datetime
 
 @app.route('/tasks',methods=["GET"])
@@ -57,7 +58,6 @@ def submit_task(action):
     try:
         
         data={
-        'owner_email': request.form.get('owner_email'),
         'assigned_to_email': request.form.get('assigned_to_email'),
         'job_id' : request.form.get('job_id'),
         'deadline_datetime': request.form.get('deadline_datetime'),
@@ -67,8 +67,11 @@ def submit_task(action):
         'created_datetime': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         }
 
-
         print(data,"data posted")
+
+        project = get_project_by_job_id(data['job_id'])
+        data['owner_email'] = project['owner_email']
+
         if action=='add':
             create_task(data)
         elif action=='edit':
