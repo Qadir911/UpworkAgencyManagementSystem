@@ -42,6 +42,7 @@ def submit_budget_rule(action):
         'category': request.form.get('category'),
         'client_type': request.form.get('client_type'),
         'status': request.form.get('status'),
+        'billing_type': request.form.get('billing_type'),
         }
         
         if action == 'add':

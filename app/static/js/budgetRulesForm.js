@@ -8,7 +8,8 @@ document.addEventListener('DOMContentLoaded',function(){
         'max_budget',
         'category',
         'client_type',
-        'status'
+        'status',
+        'billing_type'
     ]
 
     fields.forEach(field=>{
@@ -34,6 +35,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const max_budget = document.getElementById('max_budget').value.trim();
         const client_type = document.getElementById('client_type').value.trim();
         const status = document.getElementById('status').value.trim();
+        const billing_type = document.getElementById('billing_type').value.trim();
 
        
         const rating = parseFloat(client_rating_threshold);
@@ -96,6 +98,13 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('client_type_error').textContent = '';
         }
 
+        if(billing_type ==''){
+            document.getElementById('billing_type_error').textContent = 'Billing Type is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('billing_type_error').textContent = '';
+        }
 
         console.log(valid,"valid");
         if(!valid){

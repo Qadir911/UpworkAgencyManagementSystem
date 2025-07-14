@@ -69,6 +69,15 @@
                 </select>
                 <p id="status_error" class="error"></p>
             </div>
+
+            <div>
+                <label for="billing_type">Billing Type</label>
+                <select id="billing_type" name="billing_type">
+                    <option value="Hourly" {% if rule and rule.status == "Hourly" %}selected{% endif %}>Hourly</option>
+                    <option value="Fixed per Project" {% if rule and rule.status == "Fixed per Project" %}selected{% endif %}>Fixed Per Project</option>
+                </select>
+                <p id="billing_type_error" class="error"></p>
+            </div>
              
         </div>
 

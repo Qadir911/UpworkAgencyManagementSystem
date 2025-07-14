@@ -13,8 +13,9 @@ def create_rule(data):
                 max_budget,
                 category,
                 client_type,
-                status
-            ) VALUES (%s, %s, %s,%s, %s, %s)
+                status,
+                billing_type
+            ) VALUES (%s, %s, %s,%s, %s, %s,%s,%s)
         """
 
         cursor.execute(insert_query, (
@@ -25,6 +26,7 @@ def create_rule(data):
             data['category'],
             data['client_type'],
             data['status'],
+            data['billing_type'],
         ))
         connection.commit()
 
@@ -51,7 +53,8 @@ def edit_rule(data,rule_id):
                 max_budget = %s,
                 category = %s,
                 client_type = %s,
-                status = %s
+                status = %s,
+                billing_type
                 WHERE rule_id = %s
             """
         print(data)
@@ -63,6 +66,7 @@ def edit_rule(data,rule_id):
             data['category'],
             data['client_type'],
             data['status'],
+            data['billing_type'],
             rule_id
         ))
         connection.commit()

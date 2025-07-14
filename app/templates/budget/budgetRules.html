@@ -25,6 +25,7 @@
             <th>Client Type</th>
             <th>Client Rating</th>
             <th>Connects</th>
+            <th>Billing Type</th>
             <th>Edit</th>
         </tr>
         </thead>
@@ -45,6 +46,9 @@
                 </td>
                 <td>
                     {{rule.connects}}
+                </td>
+                <td>
+                    {{rule.billing_type}}
                 </td>
                 <td>
                     <a href="{{ url_for('budget_rules_form', action='edit') }}?rule_id={{ rule.rule_id }}" class="buttonIcon">
