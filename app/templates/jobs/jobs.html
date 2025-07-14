@@ -20,20 +20,18 @@
     <table>
         <thead>
             <tr>
-            <th>Job Id</th>
             <th>Title</th>
             <th>Deadline</th>
             <th>Stage</th>
             <th>Feasibility Score</th>
+            <th>Status</th>
             <th>Edit</th>
+
         </tr>
         </thead>
         <tbody>
             {% for job in jobs%}
             <tr>
-                <td>
-                    {{job.job_id}}
-                </td>
                 <td>
                     {{job.title}}
                 </td>
@@ -45,6 +43,9 @@
                 </td>
                 <td>
                     {{job.feasibility_score}}
+                </td>
+                <td>
+                    {{job.status}}
                 </td>
                 <td>
                     <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">

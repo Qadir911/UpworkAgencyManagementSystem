@@ -104,7 +104,19 @@
         </div>
 
         <div>
-             <div>
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Active" {% if job and job.status == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if job and job.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+                <p id="status_error" class="error"></p>
+            </div>
+             
+        </div>
+
+        <div>
+            <div>
                 <label>Description</label>
                 <textarea name="description" id="description">{{ job.description if action=='edit' else '' }}</textarea>
                 <p id="description_error" class="error"></p>

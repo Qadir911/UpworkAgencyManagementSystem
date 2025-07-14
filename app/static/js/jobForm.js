@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded',function(){
         'expected_earning',
         'client_rating',
         'feasibility_score',
-        'link'
+        'link',
+        'status'
     ]
 
     fields.forEach(field=>{
@@ -46,6 +47,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const client_rating = parseFloat(document.getElementById('client_rating').value.trim());
         const feasibility_score = parseFloat(document.getElementById('feasibility_score').value.trim());
         const link = document.getElementById('link').value.trim();
+        const status = document.getElementById('status').value.trim();
 
         if(title == ''){
             document.getElementById('title_error').textContent = 'Title is required';
@@ -151,6 +153,14 @@ document.addEventListener('DOMContentLoaded',function(){
         }
         else{
             document.getElementById('link_error').textContent = '';
+        }
+
+        if(status == ''){
+            document.getElementById('status_error').textContent = 'Status is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('status_error').textContent = '';
         }
 
         console.log(valid,"valid");

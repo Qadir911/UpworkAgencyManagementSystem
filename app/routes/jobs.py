@@ -47,7 +47,8 @@ def submit_job(action):
         'expected_earning' : request.form.get('expected_earning'),
         'client_rating' : request.form.get('client_rating'),
         'feasibility_score' : request.form.get('feasibility_score'),
-        'link': request.form.get('link')
+        'link': request.form.get('link'),
+        'status': request.form.get('status')
         
         }
 
@@ -58,7 +59,7 @@ def submit_job(action):
 
         elif action=='edit':
             job_id = request.args.get('job_id')
-            print(job_id,"heeee")
+            print(job_id,"here")
             if not job_id:
                 return render_template('404.html')
             job_data['job_id'] = job_id

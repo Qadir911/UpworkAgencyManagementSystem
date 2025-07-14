@@ -21,8 +21,9 @@ def create_job(data):
                 expected_earning,
                 client_rating,
                 feasibility_score,
-                link
-            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s)
+                link,
+                status
+            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s)
         """
 
         data['job_id'] = str(uuid.uuid4())
@@ -39,7 +40,7 @@ def create_job(data):
             data['skills_requested'], data['stage'],
             data['expected_cost'], data['expected_earning'],
             data['client_rating'], data['feasibility_score'],
-            data['link']
+            data['link'],data['status']
         ))
         connection.commit()
         
@@ -70,7 +71,8 @@ def edit_job(data):
                 expected_earning  = %s,
                 client_rating  = %s,
                 feasibility_score  = %s,
-                link = %s
+                link = %s,
+                status = %s
                 WHERE job_id = %s
             """
         
@@ -87,7 +89,7 @@ def edit_job(data):
             data['skills_requested'], data['stage'],
             data['expected_cost'], data['expected_earning'],
             data['client_rating'], data['feasibility_score'],
-            data['link'],
+            data['link'], data['status'],
             data['job_id']
         ))
         connection.commit()
