@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     form = document.querySelector('form');
     const fields = [
-        'owner_email',
-        'job_id',
         'title',
         'description',
     ]
@@ -23,8 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
         let valid = true;
 
         //getting form values
-        const owner_email = document.getElementById('owner_email').value.trim();
-        const job_id = document.getElementById('job_id').value.trim();
         const title = document.getElementById('title').value.trim();
         const description = document.getElementById('description').value.trim();
 
@@ -35,17 +31,17 @@ document.addEventListener('DOMContentLoaded', function () {
         const contactPatternRegex = /\d{11}/;
 
         //owner_email validation
-        if (owner_email == '') {
-            document.getElementById('owner_email_error').textContent = 'Owner Email is required';
-            valid = false;
-        }
-        else if (!emailPatternRegex.test(owner_email)) {
-            document.getElementById('owner_email_error').textContent = 'Owner Email must be of the correct format';
-            valid = false;
-        }
-        else {
-            document.getElementById('owner_email_error').textContent = '';
-        }
+        // if (owner_email == '') {
+        //     document.getElementById('owner_email_error').textContent = 'Owner Email is required';
+        //     valid = false;
+        // }
+        // else if (!emailPatternRegex.test(owner_email)) {
+        //     document.getElementById('owner_email_error').textContent = 'Owner Email must be of the correct format';
+        //     valid = false;
+        // }
+        // else {
+        //     document.getElementById('owner_email_error').textContent = '';
+        // }
 
         //job_id validation
         // if (job_id == '') {
@@ -65,10 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('title_error').textContent = 'Title is required';
             valid = false;
         }
-        else if (numberPatternRegex.test(title)) {
-            document.getElementById('title_error').textContent = 'Tile must contain a valid format';
-            valid = false;
-        }
+
         else {
             document.getElementById('title_error').textContent = '';
         }

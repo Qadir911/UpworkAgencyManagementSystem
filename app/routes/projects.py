@@ -2,6 +2,9 @@ from flask import Flask, render_template, request,make_response,url_for
 from app import app
 from app.models.db import get_db_connection
 from app.services.projectServices import create_project,get_projects,edit_project
+from app.services.proposalServices import get_proposals
+from app.services.jobServices import get_jobs
+from datetime import datetime
 
 @app.route('/projects',methods=["GET"])
 def projects():
@@ -15,8 +18,11 @@ def projects():
 
 @app.route('/project-form/<action>',methods=["GET"])
 def project_form(action):
+    proposals = get_proposals()
+    jobs=get_jobs()
+    print(proposals)
     if action == 'add':
-        return render_template("projects/projectForm.html",action=action)
+        return render_template("projects/projectForm.html",action=action,proposals=proposals, jobs=jobs)
     elif action == 'edit':
 
         owner_email = request.args.get('owner_email')
@@ -28,7 +34,7 @@ def project_form(action):
         if not project:
             return render_template('404.html')
         
-        return render_template("projects/projectForm.html",action=action,project = project)
+        return render_template("projects/projectForm.html",action=action,project = project, proposals=proposals, jobs=jobs)    
     
 @app.route('/submit-project/<action>',methods=["POST"])
 def submit_project(action):
@@ -38,7 +44,7 @@ def submit_project(action):
         'job_id' : request.form.get('job_id'),
         'title': request.form.get('title'),
         'description': request.form.get('description'),
-        'created_at': request.form.get('created_at'),
+        'created_at': datetime.now(),
         }
 
         print(user_data)

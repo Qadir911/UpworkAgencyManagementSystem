@@ -19,8 +19,8 @@ def proposals():
 def proposal_form(action):
 
     jobs = get_jobs()
-    if not jobs:
-        return render_template('404.html')
+    # if not jobs:
+    #     return render_template('404.html')
     print(jobs)
 
     users = get_users()

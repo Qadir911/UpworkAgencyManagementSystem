@@ -127,6 +127,7 @@ body {
     background-color: #7FC7D9;
     border-radius: 8px;
     cursor: pointer;
+    width: 100px;
 }
 
 .buttonIcon {
