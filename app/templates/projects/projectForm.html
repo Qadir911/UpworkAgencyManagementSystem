@@ -22,9 +22,20 @@
                 <p id="owner_email_error" class="error"></p>
             </div>
 
-            <div>
+            <!-- <div>
                 <label>Job Id</label>
                 <input type="text" name="job_id" id="job_id" value="{{ project.job_id if action=='edit' else '' }}" />
+                <p id="job_id_error" class="error"></p>
+            </div> -->
+            <div>
+                <label for="job_id">Associated Job</label>
+                <select id="job_id" name="job_id">
+                    {% for job in jobs %}
+                    <option value="{{job.job_id}}" {% if task and task.job_id==job.job_id %}selected{% endif %}>
+                        {{job.title}}
+                    </option>
+                    {% endfor %}
+                </select>
                 <p id="job_id_error" class="error"></p>
             </div>
         </div>
@@ -46,12 +57,11 @@
                 <input type="number" name="" id="email" value="{{user.email if action=='edit' else '' }}" />
                 <p id="email_error" class="error"></p>
             </div> -->
-
         </div>
-
-        <button class="button" type="submit">Submit</button>
+    </form>
+    <button class="button" type="submit">Submit</button>
 </div>
-</form>
+
 </div>
 <div id="form-result"></div>
 

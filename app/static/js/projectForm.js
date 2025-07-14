@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'owner_email',
         'job_id',
         'title',
+        'description',
     ]
 
     fields.forEach(field => {
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const owner_email = document.getElementById('owner_email').value.trim();
         const job_id = document.getElementById('job_id').value.trim();
         const title = document.getElementById('title').value.trim();
+        const description = document.getElementById('description').value.trim();
 
 
 
@@ -69,6 +71,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         else {
             document.getElementById('title_error').textContent = '';
+        }
+
+        //description validation
+        if (description == '') {
+            document.getElementById('description_error').textContent = 'Description is required';
+            valid = false;
+        }
+        else {
+            document.getElementById('description_error').textContent = '';
+        }
+        if (!valid) {
+            event.preventDefault();
         }
     })
 })

@@ -25,7 +25,8 @@ def get_project_by_job_id(job_id):
         print("Error fetching data from DB: ",e)
     finally:
         cursor.close()
-        connection.close()from app.models.db import get_db_connection
+        connection.close()
+
 import traceback
 
 def create_project(data):

@@ -37,6 +37,8 @@ def submit_project(action):
         'owner_email' : request.form.get('owner_email'),
         'job_id' : request.form.get('job_id'),
         'title': request.form.get('title'),
+        'description': request.form.get('description'),
+        'created_at': request.form.get('created_at'),
         }
 
         print(user_data)
