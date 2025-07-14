@@ -13,3 +13,4 @@ from app.routes import userSkills
 from app.routes import tasks
 from app.routes import jobs
 from app.routes import login
+from app.routes import dashboard

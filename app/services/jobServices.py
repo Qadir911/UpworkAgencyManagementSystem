@@ -157,3 +157,36 @@ def get_job_by_id(id):
     finally:
         cursor.close()
         connection.close()
+
+
+def get_active_jobs():
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        get_query = "Select * FROM Jobs where status = %s"
+
+        cursor.execute(get_query,('Active',))
+        rows = cursor.fetchall()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+        
+        jobs = []
+
+        for row in rows:
+            job_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                job_dict[column_name] = values
+            jobs.append(job_dict)
+
+        return jobs
+    
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
