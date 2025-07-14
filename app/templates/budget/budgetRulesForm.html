@@ -1,0 +1,87 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        {% if action == 'add' %}
+        Add Budget Rule
+        {% else %}
+        Update Budget Rule
+        {% endif %}
+    </div>
+    
+</div>
+<div >
+    <form class="form"
+        hx-post = "{{url_for('submit_budget_rule',action=action)}}{% if action == 'edit' %}?rule_id={{ rule.rule_id }}{% endif %}"
+        hx-target="#form-result"
+        hx-swap="innerHTML">
+        <div>
+
+            <div>
+                <label>Client Rating</label>
+                <input type="number" step="0.1" name="client_rating_threshold" id="client_rating_threshold" value="{{rule.client_rating_threshold if action=='edit' else '' }}"/>
+                <p id="client_rating_threshold_error" class="error"></p>
+            </div>
+
+            <div>
+                <label>Connects Required</label>
+                <input type="number" name="connects" id="connects" value="{{ rule.connects if action=='edit' else '' }}"/>
+                <p id="connects_error" class="error"></p>
+            </div>
+        </div>
+
+        <div>
+            <div>
+                <label>Category</label>
+                <input type="text" name="category" id="category" value="{{rule.category if action=='edit' else '' }}"/>
+                <p id="category_error" class="error"></p>
+            </div>
+            
+            <div>
+                <label>Client Type</label>
+                <input type="text" name="client_type" id="client_type" value="{{rule.client_type if action=='edit' else '' }}"/>
+                <p id="client_type_error" class="error"></p>
+            </div>
+            
+        </div>
+        <div>
+            <div>
+                <label>Minimum Hourly Rate</label>
+                <input type="number" step=".01" name="min_hourly_rate" id="min_hourly_rate" value="{{rule.min_hourly_rate if action=='edit' else '' }}"/>
+                <p id="min_hourly_rate_error" class="error"></p>
+            </div>
+            
+            <div>
+                <label>Maximum Budget</label>
+                <input type="number" step=".01" name="max_budget" id="max_budget" value="{{rule.max_budget if action=='edit' else '' }}"/>
+                <p id="max_budget_error" class="error"></p>
+            </div>
+            
+        </div>
+
+        <div>
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Active" {% if rule and rule.status == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if rule and rule.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+                <p id="status_error" class="error"></p>
+            </div>
+             
+        </div>
+
+        <div>
+            <button class="button" type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+<div id="form-result"></div>
+
+<script src="https://unpkg.com/htmx.org@1.9.2"></script>
+
+<script src="{{ url_for('static', filename='js/budgetRulesForm.js') }}" defer></script>
+
+
+{% endblock %}

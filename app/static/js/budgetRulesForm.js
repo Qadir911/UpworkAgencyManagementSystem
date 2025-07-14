@@ -1,0 +1,107 @@
+document.addEventListener('DOMContentLoaded',function(){
+
+    form = document.querySelector('form');
+    const fields = [
+        'client_rating_threshold',
+        'connects',
+        'min_hourly_rate',
+        'max_budget',
+        'category',
+        'client_type',
+        'status'
+    ]
+
+    fields.forEach(field=>{
+        const input = document.getElementById(field);
+        const error = document.getElementById(`${field}_error`);
+
+        if(input && error){
+            input.addEventListener('input',function(){
+                error.textContent = ''
+            })
+        }
+    })
+
+    form.addEventListener('htmx:configRequest',function(event){
+
+        let valid = true;
+
+        //getting form values
+        const client_rating_threshold = document.getElementById('client_rating_threshold').value.trim();
+        const connects = document.getElementById('connects').value.trim();
+        const category = document.getElementById('category').value.trim();
+        const min_hourly_rate = document.getElementById('min_hourly_rate').value.trim();
+        const max_budget = document.getElementById('max_budget').value.trim();
+        const client_type = document.getElementById('client_type').value.trim();
+        const status = document.getElementById('status').value.trim();
+
+       
+        const rating = parseFloat(client_rating_threshold);
+        if (isNaN(rating) || rating <= 0 || rating > 9.99) {
+            document.getElementById('client_rating_threshold_error').textContent = 'Client rating must be between 0 and 9.99';
+            valid = false;
+        }
+        else{
+            document.getElementById('client_rating_threshold_error').textContent = '';
+        }
+
+
+        if(parseInt(connects) <0){
+            document.getElementById('connects_error').textContent = 'Connects are required';
+            valid = false;
+        }
+        else{
+            document.getElementById('connects_error').textContent = '';
+        }
+
+
+        if(category== ''){
+            document.getElementById('category_error').textContent = 'Category is Required';
+            valid = false;
+        }
+        else{
+            document.getElementById('category_error').textContent = '';
+        }
+
+         if(parseFloat(min_hourly_rate)<=0){
+            document.getElementById('min_hourly_rate_error').textContent = 'Minimum Hourly Rate is Required';
+            valid = false;
+        }
+        else{
+            document.getElementById('min_hourly_rate_error').textContent = '';
+        }
+
+        if(parseFloat(max_budget) <= 0){
+            document.getElementById('max_budget_error').textContent = 'Maximum budget is Required';
+            valid = false;
+        }
+        else{
+            document.getElementById('max_budget_error').textContent = '';
+        }
+
+
+        if(client_type ==''){
+            document.getElementById('client_type_error').textContent = 'Client Type is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('client_type_error').textContent = '';
+        }
+
+        if(status ==''){
+            document.getElementById('client_type_error').textContent = 'Client Type is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('client_type_error').textContent = '';
+        }
+
+
+        console.log(valid,"valid");
+        if(!valid){
+            event.preventDefault();
+        }
+    })
+
+
+})
