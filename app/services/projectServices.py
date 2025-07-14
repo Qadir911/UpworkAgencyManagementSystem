@@ -26,3 +26,119 @@ def get_project_by_job_id(job_id):
     finally:
         cursor.close()
         connection.close()
+
+import traceback
+
+def create_project(data):
+    try:
+        print(data)
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        insert_query = """
+            INSERT INTO project (
+                owner_email, job_id, title, description, created_at
+            ) VALUES (%s, %s, %s, %s, %s)
+        """
+
+        cursor.execute(insert_query, (
+            data['owner_email'], data['job_id'], data['title'], data['description'], data['created_at']
+        ))
+        connection.commit()
+        
+    except Exception as e:
+         print("Error inserting project into DB:", e)
+         
+    finally:
+        cursor.close()
+        connection.close()
+
+def edit_project(data):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE project 
+                SET 
+                title = %s,
+                description = %s,
+                WHERE owner_email = %s AND job_id = %s
+            """
+        
+        cursor.execute(update_query, (
+            data['title'],
+            data['description'],
+            data['owner_email'], 
+            data['job_id']
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating user into DB:", e)
+    finally:
+        cursor.close()
+        connection.close()
+
+def get_projects():
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        get_query = "Select * FROM Project"
+
+        cursor.execute(get_query)
+        rows = cursor.fetchall()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+        
+        projects = []
+
+        for row in rows:
+            project_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                project_dict[column_name] = values
+            projects.append(project_dict)
+
+        print(projects)
+        return projects
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+def get_project_by_email_and_job_id(owner_email,job_id):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        query = "SELECT * FROM project WHERE owner_email=%s and job_id = %s"
+        cursor.execute(query, (owner_email,job_id))
+
+        row = cursor.fetchone()
+
+        if not row:
+            print("No project found for job_id:", job_id)
+            return None
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+
+        project = {}
+        for index in range(len(column_names)):
+            column_name = column_names[index]
+            values = row[index]
+            project[column_name] = values
+        
+        print(project,"check")
+        return project
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()

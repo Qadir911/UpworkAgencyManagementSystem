@@ -20,8 +20,6 @@ def tasks():
 def task_form(action):
 
     jobs = get_jobs()
-    if not jobs:
-        return render_template('404.html')
     print(jobs)
     
     team = get_user_by_role()

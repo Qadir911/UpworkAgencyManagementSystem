@@ -21,7 +21,8 @@ def create_user(data):
         connection.commit()
         
     except Exception as e:
-         print("Error inserting user into DB:", e)
+        print("Error inserting user into DB:", e)
+        return "Internal Server Error: Could not load users", 500
          
     finally:
         cursor.close()

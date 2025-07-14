@@ -1,0 +1,54 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Projects Management
+    </div>
+    <div class="addSearch">
+        <a href="{{ url_for('project_form', action='add') }}" class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png" />
+            <input type="search" />
+        </div>
+    </div>
+
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+                <th>Owner Email</th>
+                <th>Title</th>
+                <th>Created At</th>
+                <th>Edit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for project in projects%}
+            <tr>
+                <td>
+                    {{project.owner_email}}
+                </td>
+                <td>
+                    {{project.title}}
+                </td>
+                <td>
+                    {{project.created_at}}
+                </td>
+                <td>
+                    <a href="{{ url_for('project_form', action='edit') }}?owner_email={{ project.owner_email }}&job_id={{project.job_id}}"
+                        class="buttonIcon">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

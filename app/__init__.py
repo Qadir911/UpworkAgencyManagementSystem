@@ -10,6 +10,7 @@ app.secret_key = os.environ.get("SECRET_KEY",None)
 from app.routes import users
 from app.routes import skills
 from app.routes import userSkills
+from app.routes import projects
 from app.routes import tasks
 from app.routes import jobs
 from app.routes import login
