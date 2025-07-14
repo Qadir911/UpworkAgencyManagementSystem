@@ -48,15 +48,6 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
 
-        if(parseInt(connects) <0){
-            document.getElementById('connects_error').textContent = 'Connects are required';
-            valid = false;
-        }
-        else{
-            document.getElementById('connects_error').textContent = '';
-        }
-
-
         if(category== ''){
             document.getElementById('category_error').textContent = 'Category is Required';
             valid = false;
@@ -82,13 +73,7 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
 
-        if(client_type ==''){
-            document.getElementById('client_type_error').textContent = 'Client Type is required';
-            valid = false;
-        }
-        else{
-            document.getElementById('client_type_error').textContent = '';
-        }
+        
 
         if(status ==''){
             document.getElementById('client_type_error').textContent = 'Client Type is required';

@@ -13,5 +13,23 @@ CREATE TABLE IF NOT EXISTS budget_rules(
     status VARCHAR(100)
 );
 
+------------------------------------------------------
+
 ALTER TABLE budget_rules
 ADD COLUMN billing_type VARCHAR(100);
+
+
+ALTER TABLE budget_rules
+ADD COLUMN expected_by DATE;
+
+ALTER TABLE budget_rules
+ADD COLUMN expertise_level VARCHAR(100);
+
+ALTER TABLE budget_rules
+ADD COLUMN client_payment_verified VARCHAR(100);
+
+ALTER TABLE budget_rules
+ADD COLUMN client_payment_history VARCHAR(100);
+
+ALTER TABLE budget_rules
+ADD COLUMN skills_required VARCHAR(100);

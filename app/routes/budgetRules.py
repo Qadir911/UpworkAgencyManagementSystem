@@ -43,7 +43,14 @@ def submit_budget_rule(action):
         'client_type': request.form.get('client_type'),
         'status': request.form.get('status'),
         'billing_type': request.form.get('billing_type'),
+        'expected_by': request.form.get('expected_by'),
+        'expertise_level': request.form.get('expertise_level'),
+        'client_payment_verification': request.form.get('client_payment_verification'),
+        'client_payment_history': request.form.get('client_payment_history'),
+        'skills_required': request.form.get('skills_required'),
+
         }
+        print(data)
         
         if action == 'add':
             create_rule(data)

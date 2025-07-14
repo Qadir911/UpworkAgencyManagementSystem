@@ -14,8 +14,13 @@ def create_rule(data):
                 category,
                 client_type,
                 status,
-                billing_type
-            ) VALUES (%s, %s, %s,%s, %s, %s,%s,%s)
+                billing_type,
+                expected_by,
+                expertise_level,
+                client_payment_verification,
+                client_payment_history,
+                skills_required
+            ) VALUES (%s, %s, %s,%s, %s, %s,%s,%s,%s, %s, %s,%s,%s)
         """
 
         cursor.execute(insert_query, (
@@ -27,6 +32,12 @@ def create_rule(data):
             data['client_type'],
             data['status'],
             data['billing_type'],
+            data['expected_by'] if data['expected_by'] else None,
+            data['expertise_level'],
+            data['client_payment_verification'], 
+            data['client_payment_history'],
+            data['skills_required']
+            
         ))
         connection.commit()
 
@@ -54,7 +65,12 @@ def edit_rule(data,rule_id):
                 category = %s,
                 client_type = %s,
                 status = %s,
-                billing_type
+                billing_type = %s,
+                expected_by = %s,
+                expertise_level = %s,
+                client_payment_verification = %s,
+                client_payment_history = %s,
+                skills_required = %s
                 WHERE rule_id = %s
             """
         print(data)
@@ -67,6 +83,11 @@ def edit_rule(data,rule_id):
             data['client_type'],
             data['status'],
             data['billing_type'],
+             data['expected_by'] if data['expected_by'] else None,
+            data['expertise_level'],
+            data['client_payment_verification'], 
+            data['client_payment_history'],
+            data['skills_required'],
             rule_id
         ))
         connection.commit()
