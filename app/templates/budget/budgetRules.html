@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Budget Rules Management
+    </div>
+    <div class="addSearch">
+        <a href="{{ url_for('budget_rules_form', action='add') }}" class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Max Budget</th>
+            <th>Min Hourly Rate</th>
+            <th>Client Type</th>
+            <th>Client Rating</th>
+            <th>Connects</th>
+            <th>Billing Type</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for rule in rules%}
+            <tr>
+                <td>
+                    {{rule.max_budget}}
+                </td>
+                <td>
+                    {{rule.min_hourly_rate}}
+                </td>
+                <td>
+                    {{rule.client_type}}
+                </td>
+                <td>
+                    {{rule.client_rating_threshold}}
+                </td>
+                <td>
+                    {{rule.connects}}
+                </td>
+                <td>
+                    {{rule.billing_type}}
+                </td>
+                <td>
+                    <a href="{{ url_for('budget_rules_form', action='edit') }}?rule_id={{ rule.rule_id }}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

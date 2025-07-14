@@ -1,0 +1,48 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+        Proposals Management
+    </div>
+    <div class="addSearch">
+        <a href="{{ url_for('proposal_form', action='add') }}" class="buttonIcon">
+            <i class="fa-regular fa-square-plus"></i>
+        </a>
+        <div class="search">
+            <img src="../static/images/search.png"/>
+            <input type="search" />
+        </div>
+    </div>
+    
+</div>
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Owner Email</th>
+            <th>Date</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for proposal in proposals%}
+            <tr>
+                <td>
+                    {{proposal.owner_email}}
+                </td>
+                <td>
+                    {{proposal.date}}
+                </td>
+                <td>
+                    <a href="{{ url_for('proposal_form', action='edit') }}?owner_email={{ proposal.owner_email }}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
