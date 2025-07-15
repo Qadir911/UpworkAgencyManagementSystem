@@ -27,6 +27,7 @@
             <th>Deadline Date</th>
             <th>Completed Date</th>
             <th>Priority</th>
+            <th>Status</th>
             <th>Edit</th>
         </tr>
         </thead>
@@ -49,7 +50,10 @@
                     {{task.priority}}
                 </td>
                 <td>
-                    <a href="{{ url_for('task_form', action='edit') }}?email={{ task.email }}&job_id={{task.job_id}}&created_datetime={{task.job_created_datetime}}" class="buttonIcon">
+                    {{task.status}}
+                </td>
+                <td>
+                    <a href="{{ url_for('task_form', action='edit') }}?email={{ task.owner_email }}&job_id={{task.job_id}}&created_datetime={{task.created_datetime.strftime('%Y-%m-%dT%H:%M:%S')}}" class="buttonIcon">
                        <i class="fa-regular fa-pen-to-square"></i>
                     </a>
                 </td>

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded',function(){
-    form = document.querySelector('form');
+    const form = document.querySelector('form');
     const fields = [
          'skill_version',
          'proficiency',
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('skill_version_error').textContent = '';
         }
 
-        //category validation
+      
         if(proficiency == ''){
             document.getElementById('proficiency_error').textContent = 'Proficiency is required';
             valid = false;

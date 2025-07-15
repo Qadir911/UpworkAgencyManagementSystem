@@ -1,8 +1,11 @@
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.services.jobServices import create_job, edit_job, get_jobs, get_job_by_id
 
 @app.route('/jobs',methods=["GET"])
+@login_required
+@role_required('Admin')
 def jobs():
     try:
         jobs = get_jobs()
@@ -12,6 +15,8 @@ def jobs():
 
 
 @app.route('/job-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def job_form(action):
     users = get_jobs()
     
@@ -31,6 +36,8 @@ def job_form(action):
         return render_template("jobs/jobForm.html",action=action,job = job)
     
 @app.route('/submit-job/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_job(action):
     try:
         job_data={

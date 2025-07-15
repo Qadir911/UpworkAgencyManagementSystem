@@ -86,7 +86,7 @@
 <body>
   <div class="login-card">
     <h2 class="mb-3">LOGIN</h2>
-    <p class="mb-4">Please enter your Username and Password!</p>
+    <p class="mb-4">Please enter your Email and Password!</p>
 
     {% if error %}
       <div class="alert alert-danger">{{ error }}</div>
@@ -94,28 +94,17 @@
 
     <form method="POST" action="{{ url_for('login') }}">
       <div class="mb-3 text-start">
-        <input type="text" name="username" class="form-control" placeholder="Username" required>
+        <input type="email" name="email" class="form-control" placeholder="Email" required>
       </div>
       <div class="mb-3 text-start">
         <input type="password" name="password" class="form-control" placeholder="Password" required>
       </div>
-      <div class="mb-3 text-end forgot">
-        <a href="#" class="text-muted text-decoration-none">Forgot password?</a>
-      </div>
+
       <div class="d-grid">
         <button type="submit" class="btn btn-login">LOGIN</button>
       </div>
     </form>
 
-    <div class="social-icons mt-4">
-      <i class="fab fa-facebook-f"></i>
-      <i class="fab fa-twitter"></i>
-      <i class="fab fa-google"></i>
-    </div>
-
-    <div class="signup mt-3">
-      Don't have an account? <a href="#">Sign Up</a>
-    </div>
   </div>
 
   <!-- Bootstrap JS -->

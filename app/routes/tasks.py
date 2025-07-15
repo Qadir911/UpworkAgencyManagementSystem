@@ -1,27 +1,40 @@
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
 from app.services.taskServices import create_task,get_tasks,edit_task,get_task
-from app.services.jobServices import get_jobs
+from app.services.jobServices import get_job_by_id
 from app.services.userServices import get_user_by_role
 from app.services.projectServices import get_project_by_job_id
+from app.services.projectServices import get_projects
 from datetime import datetime
 
 @app.route('/tasks',methods=["GET"])
+@login_required
+@role_required('Admin','Project Managers','Team Members')
 def tasks():
     try:
         tasks = get_tasks()
+        print(tasks)
         return render_template("tasks/tasks.html",tasks = tasks)
     except Exception as e:
         print("Error: ", e)
 
 
 @app.route('/task-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin','Project Managers','Team Members')
 def task_form(action):
 
-    jobs = get_jobs()
-    print(jobs)
+    projects = get_projects()
+    print(projects)
     
+    jobs = []
+    for project in projects:
+        job = get_job_by_id(project["job_id"])
+        if job:
+            jobs.append(job)
+    print(jobs)      
     team = get_user_by_role()
     
     print(team)
@@ -52,6 +65,8 @@ def task_form(action):
     
 
 @app.route('/submit-task/<action>',methods=["POST"])
+@login_required
+@role_required('Admin','Project Managers','Team Members')
 def submit_task(action):
     try:
         
@@ -62,13 +77,16 @@ def submit_task(action):
         'completed_datetime': request.form.get('completed_datetime'),
         'priority': request.form.get('priority'),
         'description': request.form.get('description'),
+        'status': request.form.get('status'),
         'created_datetime': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         }
 
         print(data,"data posted")
 
-        project = get_project_by_job_id(data['job_id'])
-        data['owner_email'] = project['owner_email']
+        ##project = get_project_by_job_id(data['job_id'])
+        ##if project is None:
+            ##return render_template("404.html")
+        ##data['owner_email'] = project['owner_email']
 
         if action=='add':
             create_task(data)

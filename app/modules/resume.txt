@@ -1,0 +1,62 @@
+Results-driven Software Developer with over 5 years of experience designing, developing, and deploying robust web and mobile applications. Proven expertise in Python, JavaScript, and cloud-native solutions. Adept at delivering scalable systems, collaborating in agile environments, and optimizing performance across the stack. Passionate about clean code, automation, and continuous learning.
+
+🧰 Core Skills
+Languages: Python, JavaScript (ES6+), TypeScript, Java, C#
+
+Frameworks: React, Node.js, Flask, Django, Express, Spring Boot
+
+Databases: PostgreSQL, MySQL, MongoDB, Redis
+
+DevOps: Docker, Kubernetes, GitHub Actions, Jenkins, CI/CD
+
+Cloud: AWS (EC2, Lambda, S3, RDS), Azure, Firebase
+
+Testing: PyTest, Jest, Cypress, Postman
+
+Tools: Git, Jira, VSCode, Figma, Linux/Unix
+
+Architecture: REST APIs, Microservices, Serverless, MVC, SOLID
+
+🧠 Professional Experience
+Software Engineer
+ABC Tech Solutions, San Francisco, CA
+Jan 2021 – Present
+
+Designed and developed scalable microservices in Python (Flask) deployed on AWS Lambda, reducing response times by 40%.
+
+Built dynamic SPAs using React.js + Redux, improving user retention by 30%.
+
+Spearheaded the migration from monolithic architecture to microservices, leading to 60% faster deployments.
+
+Implemented CI/CD pipelines with GitHub Actions + Docker, cutting deployment time by 70%.
+
+Collaborated cross-functionally with product managers and QA to deliver features on a 2-week sprint cycle.
+
+Full-Stack Developer
+InnovateX, Remote
+Jun 2018 – Dec 2020
+
+Developed a multi-tenant SaaS platform using Node.js, Express, and MongoDB serving over 10,000+ users.
+
+Integrated third-party APIs (Stripe, Twilio) to enable payment processing and notifications.
+
+Authored automated test suites with Jest and Cypress, increasing test coverage from 20% to 85%.
+
+Mentored junior developers and contributed to internal knowledge-sharing sessions.
+
+🎓 Education
+B.S. in Computer Science
+Graduated: May 2018
+
+📂 Projects
+SmartTask (Open Source) – GitHub
+Task management web app with JWT auth, built using React, Flask, and PostgreSQL. Deployed on Heroku.
+
+DevTrack – Real-time bug tracking tool with WebSocket support, using Node.js, Express, Socket.io, and MongoDB. Supports team collaboration and bug assignment.
+
+🏆 Certifications
+AWS Certified Developer – Associate (2024)
+
+Microsoft Azure Fundamentals (AZ-900)
+
+Google Professional Cloud Developer (in progress)

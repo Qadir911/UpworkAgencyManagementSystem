@@ -25,11 +25,15 @@ ADD COLUMN expected_by DATE;
 ALTER TABLE budget_rules
 ADD COLUMN expertise_level VARCHAR(100);
 
+
 ALTER TABLE budget_rules
-ADD COLUMN client_payment_verified VARCHAR(100);
+ADD COLUMN client_payment_verification VARCHAR(100);
 
 ALTER TABLE budget_rules
 ADD COLUMN client_payment_history VARCHAR(100);
 
 ALTER TABLE budget_rules
 ADD COLUMN skills_required VARCHAR(100);
+
+ALTER TABLE user
+ADD COLUMN password VARCHAR(100);

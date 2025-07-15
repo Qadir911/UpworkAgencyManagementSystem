@@ -35,7 +35,7 @@
                 <select id="job_id" name="job_id">
                     {% for job in jobs %}
                     <option value="{{job.job_id}}" 
-                    {% if task and task.job_id == job.job_id %}selected{% endif %}>
+                    {% if proposal and proposal.job_id == job.job_id %}selected{% endif %}>
                         {{job.title}}
                     </option>
                     {% endfor %}

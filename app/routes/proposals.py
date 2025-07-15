@@ -1,3 +1,4 @@
+from app.auth_decorators import login_required, role_required
 from app.services.jobServices import get_jobs
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
@@ -5,6 +6,8 @@ from app.services.proposalServices import create_proposal,get_proposals,get_prop
 from app.services.userServices import get_users
 
 @app.route('/proposals',methods=["GET"])
+@login_required
+@role_required('Admin')
 def proposals():
     try:
         proposals = get_proposals()
@@ -16,6 +19,8 @@ def proposals():
 
 
 @app.route('/proposal-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def proposal_form(action):
 
     jobs = get_jobs()
@@ -28,12 +33,17 @@ def proposal_form(action):
     elif action == 'edit':
 
         owner_email = request.args.get('owner_email')
-
+        print(owner_email)
         if not owner_email:
             return render_template('404.html')
         
-        proposal = get_proposal_by_email(owner_email)
-
+        job_id = request.args.get('job_id')
+        print(job_id)
+        if not job_id:
+            return render_template('404.html')
+        
+        proposal = get_proposal_by_email(owner_email,job_id)
+        print(proposal)
         if not proposal:
             return render_template('404.html')
         
@@ -41,6 +51,8 @@ def proposal_form(action):
     
 
 @app.route('/submit-proposal/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_proposal(action):
     try:
         data={

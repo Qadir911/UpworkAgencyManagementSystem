@@ -155,3 +155,37 @@ def get_rule_by_id(id):
     finally:
         cursor.close()
         connection.close()
+
+
+
+def get_rule_by_status(status):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        query = "SELECT * FROM budget_rules WHERE status = %s"
+        cursor.execute(query, (status,))
+
+        rows = cursor.fetchone()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+
+        rules = []
+
+        for row in rows:
+            rules_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                rules_dict[column_name] = values
+            rules.append(rules_dict)
+
+        print(rules)
+        return rules
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()

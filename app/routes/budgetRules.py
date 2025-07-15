@@ -1,8 +1,11 @@
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.services.budgetRulesServices import get_rules,get_rule_by_id,create_rule,edit_rule
 
 @app.route('/budget-rules',methods=["GET"])
+@login_required
+@role_required('Admin')
 def budget_rules():
     try:
         rules = get_rules()
@@ -11,6 +14,8 @@ def budget_rules():
         print("Error: ", e)
 
 @app.route('/budget-rules-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def budget_rules_form(action):
     
     if action == 'add':
@@ -31,6 +36,8 @@ def budget_rules_form(action):
 
     
 @app.route('/submit-budget-rule/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_budget_rule(action):
     try:
 

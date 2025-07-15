@@ -1,8 +1,11 @@
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.services.skillServices import create_skill,get_skills,get_skill_by_version,edit_skill
 
 @app.route('/skills',methods=["GET"])
+@login_required
+@role_required('Admin')
 def skills():
     try:
         skills = get_skills()
@@ -13,6 +16,8 @@ def skills():
 
 
 @app.route('/skill-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def skill_form(action):
     if action == 'add':
         return render_template("skills/skillForm.html",action=action)
@@ -32,12 +37,15 @@ def skill_form(action):
     
 
 @app.route('/submit-skill/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_skill(action):
     try:
         data={
         'skill_version' : request.form.get('skill_version'),
         'category' : request.form.get('category'),
         'sub_category': request.form.get('sub_category'),
+        'old_skill_version': request.form.get('old_skill_version'),
         }
 
         print(data,"data posted")

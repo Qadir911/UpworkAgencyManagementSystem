@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
 from app.services.projectServices import create_project,get_projects,edit_project,get_project_by_email_and_job_id
 from app.services.proposalServices import get_proposals
@@ -7,6 +8,8 @@ from app.services.jobServices import get_jobs
 from datetime import datetime
 
 @app.route('/projects',methods=["GET"])
+@login_required
+@role_required('Admin')
 def projects():
     try:
         projects = get_projects()
@@ -17,6 +20,8 @@ def projects():
 
 
 @app.route('/project-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def project_form(action):
 
     proposals = get_proposals()
@@ -42,6 +47,8 @@ def project_form(action):
         return render_template('404.html')    
     
 @app.route('/submit-project/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_project(action):
     try:
         data={

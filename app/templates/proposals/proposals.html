@@ -35,7 +35,7 @@
                     {{proposal.date}}
                 </td>
                 <td>
-                    <a href="{{ url_for('proposal_form', action='edit') }}?owner_email={{ proposal.owner_email }}" class="buttonIcon">
+                    <a href="{{ url_for('proposal_form', action='edit') }}?owner_email={{ proposal.owner_email }}&job_id={{ proposal.job_id }}" class="buttonIcon">
                        <i class="fa-regular fa-pen-to-square"></i>
                     </a>
                 </td>

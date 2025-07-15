@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded',function(){
          'milestone_rate',
          'connects_balance',
          'manager_email',
+         'password'
     ]
 
     fields.forEach(field=>{
@@ -40,7 +41,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const connects_balance = document.getElementById('connects_balance').value;
         const manager_email = document.getElementById('manager_email').value;
         const role = document.getElementById('role').value;
-
+        const password = document.getElementById('password').value;
 
         const numberPatternRegex = /\d/;
         const emailPatternRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -153,6 +154,14 @@ document.addEventListener('DOMContentLoaded',function(){
         }
         else{
             document.getElementById('role_error').textContent = '';
+        }
+
+        if(password==''){
+            document.getElementById('password_error').textContent = 'Password is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('password_error').textContent = '';
         }
 
 

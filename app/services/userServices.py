@@ -9,14 +9,15 @@ def create_user(data):
         insert_query = """
             INSERT INTO user (
                 first_name, last_name, contact, email, upwork_profile,
-                title, hourly_rate, milestone_rate, connects_balance
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                title, hourly_rate, milestone_rate, connects_balance,
+                password
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s,%s)
         """
 
         cursor.execute(insert_query, (
             data['first_name'], data['last_name'], data['contact'], data['email'],
             data['upwork_profile'], data['title'], data['hourly_rate'],
-            data['milestone_rate'], data['connects_balance']
+            data['milestone_rate'], data['connects_balance'],data['password']
         ))
         connection.commit()
         
@@ -42,7 +43,7 @@ def edit_user(data):
                 title = %s,
                 hourly_rate = %s,
                 milestone_rate = %s,
-                connects_balance = %s
+                connects_balance = %s,
                 WHERE email = %s
             """
         
@@ -55,7 +56,7 @@ def edit_user(data):
             data['hourly_rate'], 
             data['milestone_rate'], 
             data['connects_balance'], 
-            data['email']
+            data['email'],
         ))
         connection.commit()
     except Exception as e:

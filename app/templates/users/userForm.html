@@ -108,6 +108,14 @@
                 </select>
                 <p id="role_error" class="error"></p>
             </div>
+
+            {% if action == 'add' %}
+            <div>
+                <label>Set Password</label>
+                <input type="password" name="password" id="password" value="{{user.password if action=='edit' else '' }}"/>
+                <p id="password_error" class="error"></p>
+            </div>
+            {% endif %}
             
         </div>
 

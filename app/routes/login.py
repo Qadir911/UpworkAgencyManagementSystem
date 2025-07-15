@@ -1,16 +1,19 @@
 from flask import render_template, request, redirect, url_for, session
-from app import app  # ✅ Import your existing Flask app instance
+from app import app
+from app.services.loginServices import check_credentials,get_user_role
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        username = request.form.get('username')
+        email = request.form.get('email')
         password = request.form.get('password')
-
-        # Dummy authentication
-        if username == 'admin' and password == 'admin':
-            session['user'] = username
-            return redirect(url_for('users'))  # ✅ match this to your actual route name
+        
+        user = check_credentials(email,password)
+        if user:
+            relation = get_user_role(user['email'])
+            session['email'] = user['email']
+            session['role'] =  relation['role']
+            return redirect(url_for('users'))
         else:
             return render_template('login/login.html', error="Invalid credentials")
 

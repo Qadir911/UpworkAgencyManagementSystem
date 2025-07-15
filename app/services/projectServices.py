@@ -27,8 +27,6 @@ def get_project_by_job_id(job_id):
         cursor.close()
         connection.close()
 
-import traceback
-
 def create_project(data):
     try:
         print(data)
@@ -62,7 +60,7 @@ def edit_project(data):
                 UPDATE project 
                 SET 
                 title = %s,
-                description = %s,
+                description = %s
                 WHERE owner_email = %s AND job_id = %s
             """
         

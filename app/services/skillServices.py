@@ -42,7 +42,7 @@ def edit_skill(data):
             data['skill_version'],    
             data['category'],
             data['sub_category'],
-            data['skill_version']
+            data['old_skill_version']
         ))
         connection.commit()
     except Exception as e:

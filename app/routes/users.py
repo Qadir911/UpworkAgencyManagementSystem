@@ -1,10 +1,13 @@
 from flask import Flask, redirect, render_template, request,make_response, session,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
 from app.services.userServices import create_user,get_users,get_user_by_email,edit_user
 from app.services.relationshipServices import create_relationship, edit_relationship, get_user_relationship
 
 @app.route('/users',methods=["GET"])
+@login_required
+@role_required('Admin')
 def users():
     try:
         users = get_users()
@@ -14,6 +17,8 @@ def users():
 
 
 @app.route('/user-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def user_form(action):
     users = get_users()
     
@@ -41,6 +46,8 @@ def user_form(action):
         return render_template("users/userForm.html",action=action,user = user,all_users=users)
     
 @app.route('/submit-user/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_user(action):
     try:
         user_data={
@@ -53,6 +60,7 @@ def submit_user(action):
         'hourly_rate' : request.form.get('hourly_rate'),
         'milestone_rate' : request.form.get('milestone_rate'),
         'connects_balance' : request.form.get('connects_balance'),
+        'password': request.form.get('password'),
         
         }
 

@@ -32,17 +32,15 @@ def edit_proposal(data):
 
         update_query = """
                 UPDATE proposal
-                SET owner_email = %s,
-                    job_id = %s,
+                SET
                     date = %s
-                WHERE owner_email = %s
+                WHERE owner_email = %s and job_id = %s
             """
         
         cursor.execute(update_query, (
-            data['owner_email'],    
-            data['job_id'],
             data['date'],
-            data['owner_email']
+            data['owner_email'],
+            data['job_id'],
         ))
         connection.commit()
     except Exception as e:
@@ -82,13 +80,13 @@ def get_proposals():
         cursor.close()
         connection.close()
 
-def get_proposal_by_email(proposal):
+def get_proposal_by_email(owner_email,job_id):
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        query = "SELECT * FROM proposal  WHERE owner_email = %s"
-        cursor.execute(query, (proposal,))
+        query = "SELECT * FROM proposal  WHERE owner_email = %s and job_id = %s"
+        cursor.execute(query, (owner_email,job_id))
 
         row = cursor.fetchone()
 

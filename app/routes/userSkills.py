@@ -1,9 +1,12 @@
 from flask import Flask, render_template, request,make_response,url_for
 from app import app
+from app.auth_decorators import login_required, role_required
 from app.services.userSkillServices import create_skill,get_skill_by_email_and_version,get_skill_by_email,edit_skill
 from app.services.skillServices import get_skills
 
 @app.route('/user-skills',methods=["GET"])
+@login_required
+@role_required('Admin')
 def user_skills():
     try:
         email = request.args.get('email')
@@ -19,6 +22,8 @@ def user_skills():
 
 
 @app.route('/user-skill-form/<action>',methods=["GET"])
+@login_required
+@role_required('Admin')
 def user_skill_form(action):
     email = request.args.get('email')
 
@@ -51,6 +56,8 @@ def user_skill_form(action):
     
 
 @app.route('/submit-user-skill/<action>',methods=["POST"])
+@login_required
+@role_required('Admin')
 def submit_user_skill(action):
     try:
         data={

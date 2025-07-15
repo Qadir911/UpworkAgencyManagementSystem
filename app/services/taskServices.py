@@ -15,13 +15,15 @@ def create_task(data):
                 deadline_datetime,
                 completed_datetime,
                 priority,
-                description
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s,%s)
+                description,
+                status
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s,%s,%s)
         """
 
         cursor.execute(insert_query, (
             data['owner_email'], data['job_id'], data['assigned_to_email'], data['created_datetime'],
-            data['deadline_datetime'], data['completed_datetime'], data['priority'],data['description']
+            data['deadline_datetime'], data['completed_datetime'], data['priority'],data['description'],
+            data['status']
         ))
         connection.commit()
         
@@ -32,21 +34,20 @@ def create_task(data):
         cursor.close()
         connection.close()
 
-def edit_task(data):
+def edit_task(data,owner_email,job_id,datetime):
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
-
+        print(data)
         update_query = """
                 UPDATE tasks 
                 SET 
-                owner_email  = %s,    
-                job_id  = %s,
                 assigned_to_email  = %s,
                 deadline_datetime  = %s,
                 completed_datetime  = %s,
                 priority  = %s,
-                description  = %s
+                description  = %s,
+                status = %s
                 WHERE owner_email = %s and job_id = %s and created_datetime = %s
             """
         
@@ -58,9 +59,11 @@ def edit_task(data):
             data['completed_datetime'],
             data['priority'], 
             data['description'], 
-            data['original_owner_email'], 
-            data['original_job_id'],
-            data['original_created_datetime'],
+            data['status'],
+            owner_email,
+            job_id,
+            datetime
+            
             
         ))
         connection.commit()
@@ -108,8 +111,9 @@ def get_task(owner_email, job_id,created_datetime):
 
         get_query = "Select * FROM tasks WHERE owner_email=%s and job_id = %s and created_datetime = %s"
 
-        cursor.execute(get_query)
-        row = cursor.fetchall()
+        cursor.execute(get_query, (owner_email, job_id, created_datetime))
+
+        row = cursor.fetchone()
 
         column_names = []
         for column in cursor.description:

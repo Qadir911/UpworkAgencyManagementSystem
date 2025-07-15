@@ -1,5 +1,6 @@
 from app.models.db import get_db_connection
 import uuid
+from datetime import datetime
 
 def create_job(data):
     try:
@@ -141,6 +142,9 @@ def get_job_by_id(id):
 
         row = cursor.fetchone()
 
+        if not row:
+            return None
+
         column_names = []
         for column in cursor.description:
             column_names.append(column[0])
@@ -190,3 +194,49 @@ def get_active_jobs():
     finally:
         cursor.close()
         connection.close()
+
+
+def save_filtered_jobs_to_db(filtered_jobs):
+    for job in filtered_jobs:
+        try:
+            job_data = {
+                'job_id': str(uuid.uuid4()),
+                'title': job.get('title', ''),
+                'description': job.get('job_description', ''),
+                'deadline': None,
+                'date_posted': None, 
+                'connects_required': None,  
+                'category': job.get('billing_type', ''),
+                'skills_requested': ', '.join(job.get('skills_required', [])),
+                'stage': None,
+                'expected_cost': parse_budget(job.get('max_budget', '')),
+                'expected_earning': None, 
+                'client_rating': job.get('client_rating_threshold', 0),
+                'feasibility_score': None,
+                'link': None, 
+                'status': 'Active'
+            }
+            create_job(job_data)
+            print(f"Inserted job: {job_data['title']}")
+        except Exception as e:
+            print(f"Failed to insert job {job.get('title', '')}: {e}")
+
+def parse_budget(budget_str):
+    if not budget_str:
+        return None
+    try:
+        budget_str = budget_str.replace('$', '').replace(',', '').replace('+', '').strip()
+        if '-' in budget_str:
+            parts = budget_str.split('-')
+            nums=[]
+            for p in parts:
+                if p.strip().isdigit():
+                    nums.append(float(p.strip()))
+            if nums:
+                return max(nums)
+            else:
+                return None
+        else:
+            return float(budget_str)
+    except Exception:
+        return None
