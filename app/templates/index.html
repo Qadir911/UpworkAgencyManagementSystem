@@ -1,76 +1,95 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="/static/style.css" rel="stylesheet"></link>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    </head>
-    <body>
-            <div class="sidebar">
-                <div class="logo">
 
-                </div>
-                <div class="menu">
-                    <ul>
-                        <li class="active">
-                            <a href="#" >
-                                <i class="fa-regular fa-chart-bar"></i>
-                                <span>Dashboard</span>
-                            </a>
-                        </li>
-                         <li>
-                            <a href="#" >
-                                <i class="fa-regular fa-user"></i>
-                                <span>Users</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" >
-                                 <i class="fa-regular fa-file-pdf"></i>
-                                <span>Bid Proposals</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" >
-                                <i class="fa-regular fa-file"></i>
-                                <span>Jobs</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" >
-                                <i class="fa-regular fa-file"></i>
-                                <span>Projects</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#">
-                                <i class="fa-regular fa-rectangle-list"></i>
-                                <span>Tasks</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a >
-                                <i class="fa-regular fa-rectangle-list"></i>
-                                <span>Log Out</span>
-                            </a>
-                        </li>
-                    </ul>
-            
-                
-                </div>
-            </div>
-            <div class="content">
-                <div class="navbar">
-                    <div class="navbarTitle">
-                        <h3>Agency Management System</h3>
-                    </div>
-                    <img src="../static/images/user-male.png" height="50px" width="50px"/>
-                </div>
-                <div class="main">
-                    {% block content %}
-                    {% endblock %}
-                </div>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/static/style.css" rel="stylesheet">
+    </link>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
 
+<body>
+    <div class="sidebar">
+        <div class="logo">
+
+        </div>
+        <div class="menu">
+            <ul>
+                <li class="{% if request.path == url_for('active_jobs') %}active{% endif %}">
+                    <a href="{{ url_for('active_jobs') }}">
+                        <i class="fa-regular fa-chart-bar"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                </li>
+                <li class="{% if request.path == url_for('users') %}active{% endif %}">
+                    <a href="{{ url_for('users') }}">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('proposals') %}active{% endif %}">
+                    <a href="{{ url_for('proposals') }}">
+                        <i class="fa-regular fa-file-pdf"></i>
+                        <span>Bid Proposals</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('jobs') %}active{% endif %}">
+                    <a href="{{ url_for('jobs') }}">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Jobs</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('projects') %}active{% endif %}">
+                    <a href="{{ url_for('projects') }}">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Projects</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('skills') %}active{% endif %}">
+                    <a href="{{ url_for('skills') }}">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Skills</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('budget_rules') %}active{% endif %}">
+                    <a href="{{ url_for('budget_rules') }}">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Feasibility</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('tasks') %}active{% endif %}">
+                    <a href="{{ url_for('tasks') }}">
+                        <i class="fa-regular fa-rectangle-list"></i>
+                        <span>Tasks</span>
+                    </a>
+                </li>
+                <li>
+                    <a >
+                        <i class="fa-regular fa-rectangle-list"></i>
+                        <span>Log Out</span>
+                    </a>
+                </li>
+            </ul>
+
+
+        </div>
+    </div>
+    <div class="content">
+        <div class="navbar">
+            <div class="navbarTitle">
+                <h3>Agency Management System</h3>
             </div>
-    </body>
+            <img src="../static/images/user-male.png" height="50px" width="50px" />
+        </div>
+        <div class="main">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+</body>
+
 </html>

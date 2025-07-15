@@ -227,6 +227,20 @@ body {
     width: 50%;
 }
 
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+
+
 @media screen and (max-width:750px) {
     .form div {
         flex-direction: column;
@@ -252,8 +266,9 @@ body {
 .error {
     
     color: red;
-    font-size: 14px;
-    min-height: 1.22em;
+    font-size: 0.8rem;
+    min-height: 1.3em;
+    margin-top: 4px;
 }
 
 .form select {
