@@ -48,6 +48,18 @@
                         <span>Projects</span>
                     </a>
                 </li>
+                <li class="{% if request.path == url_for('skills') %}active{% endif %}">
+                    <a href="{{ url_for('skills') }}">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Skills</span>
+                    </a>
+                </li>
+                <li class="{% if request.path == url_for('budget_rules') %}active{% endif %}">
+                    <a href="{{ url_for('budget_rules') }}">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Feasibility</span>
+                    </a>
+                </li>
                 <li class="{% if request.path == url_for('tasks') %}active{% endif %}">
                     <a href="{{ url_for('tasks') }}">
                         <i class="fa-regular fa-rectangle-list"></i>
