@@ -47,6 +47,7 @@ def proposal_form(action):
         
         job_id = request.args.get('job_id')
         print(job_id)
+        
         if not job_id:
             #add validation and display pop up that owner email not found, redirect to main proposals page
             #dont redirect to 404
