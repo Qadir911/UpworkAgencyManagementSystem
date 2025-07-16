@@ -35,7 +35,7 @@
                 <input type="text" name="sub_category" id="sub_category" value="{{skill.sub_category if action=='edit' else '' }}"/>
                 <p id="sub_category_error" class="error"></p>
             </div>
-            <input type="hidden" name="old_skill_version" value="{{ skill.skill_version }}">
+            <input type="hidden" id="old_skill_version" name="old_skill_version" value="{{ skill.skill_version if skill else ''}}">
 
             
         </div>
