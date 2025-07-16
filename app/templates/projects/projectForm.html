@@ -21,7 +21,7 @@
                 <select id="job_id" name="job_id">
                     {% for proposal in proposals %}
                     <option value="{{proposal.job_id}}"  owner-email="{{ proposal.owner_email }}"
-                    {% if projects and projects.job_id==proposal.job_id %}selected{% endif %}>
+                    {% if project and project.job_id==proposal.job_id %}selected{% endif %}>
                         {{ jobs[proposal.job_id] }} - {{ proposal.owner_email }}
                     </option>
                     {% endfor %}

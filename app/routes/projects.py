@@ -30,11 +30,28 @@ def project_form(action):
         #add pop up instead of 404 - proposals not found
         #return render_template('404.html')
 
+    projects = get_projects()
+    if not projects:
+        print('not found')
+        #add pop up instead of 404 - proposals not found
+        #return render_template('404.html')
+    filtered_proposals = []
+    for proposal in proposals:
+        exists = False
+        for project in projects: 
+            if proposal['job_id'] == project['job_id'] and proposal['owner_email'] == project['owner_email']:
+                exists = True
+                break
+        if not exists:
+            filtered_proposals.append(proposal)
+
     print(proposals)
+    print(filtered_proposals)
+    
 
     jobs_dict = {}
 
-    for proposal in proposals: 
+    for proposal in filtered_proposals: 
         job  = get_job_by_id(proposal['job_id'])
         if job!=None:
             jobs_dict[job['job_id']] = job['title']
@@ -43,28 +60,30 @@ def project_form(action):
     print(jobs_dict, "job dictionary")
 
     if action == 'add':
-        return render_template("projects/projectForm.html",action=action,proposals=proposals,jobs=jobs_dict)
+        return render_template("projects/projectForm.html",action=action,proposals=filtered_proposals,jobs=jobs_dict)
     
     elif action == 'edit':
         owner_email = request.args.get('owner_email')
         if not owner_email:
             #add pop up instead of 404
-            return render_template('404.html')
+            print('could not find the email')
+
         print(owner_email)
 
         job_id = request.args.get('job_id')
         if not job_id:
             #add pop up instead of 404
-            return render_template('404.html')
+            print('could not find the job id')
+
         print(job_id)
 
         project = get_project_by_email_and_job_id(owner_email,job_id)
         if not project:
             #add pop up instead of 404
-            return render_template('404.html')
+            print('couldnot find project')
         print(project,"project received")
 
-        return render_template("projects/projectForm.html",action=action, project = project,proposals=proposals)
+        return render_template("projects/projectForm.html",action=action, project = project,proposals=filtered_proposals,jobs=jobs_dict)
     else:
         return render_template('404.html')    
     
