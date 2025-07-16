@@ -20,7 +20,6 @@
     <table>
         <thead>
             <tr>
-            <th>Job Id</th>
             <th>Assigned To</th>
             <th>Deadline Date</th>
             <th>Completed Date</th>
@@ -32,9 +31,6 @@
         <tbody>
             {% for task in tasks %}
             <tr>
-                <td>
-                    {{task.job_id}}
-                </td>
                 <td>
                     {{task.assigned_to_email}}
                 </td>

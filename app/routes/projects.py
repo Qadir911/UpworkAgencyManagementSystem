@@ -105,29 +105,22 @@ def project_form(action):
 def submit_project(action):
     try:
         data={
-        'job_id' : request.form.get('job_id'),
         'title': request.form.get('title'),
         'description': request.form.get('description'),
         'created_at': datetime.now(),
         }
 
+        proposal_info = request.form.get('proposal_info')  # e.g., "abc123|user@example.com"
+        if proposal_info:
+            data['job_id'], data['owner_email'] = proposal_info.split('|')
 
-        proposals = get_accepted_proposals('Accepted')
-        if not proposals:
-            print('not found')
-            #add pop up instead of 404 - proposals not found
-            #return render_template('404.html')
-
-        print(proposals)
-
-        for proposal in proposals:
-            if proposal['job_id'] == data['job_id']:
-                data['owner_email'] = proposal['owner_email']
         print(data,"formdata")
 
         if action=='add':
             create_project(data)
         elif action=='edit':
+            data['owner_email'] = request.form.get('owner_email')
+            data['job_id'] = request.form.get('job_id')
             edit_project(data)
         else:
             return render_template('404.html')

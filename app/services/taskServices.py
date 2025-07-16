@@ -34,7 +34,7 @@ def create_task(data):
         cursor.close()
         connection.close()
 
-def edit_task(data,owner_email,job_id,datetime):
+def edit_task(data):
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
@@ -52,17 +52,15 @@ def edit_task(data,owner_email,job_id,datetime):
             """
         
         cursor.execute(update_query, (
-            data['owner_email'], 
-            data['job_id'], 
             data['assigned_to_email'], 
             data['deadline_datetime'], 
             data['completed_datetime'],
             data['priority'], 
             data['description'], 
             data['status'],
-            owner_email,
-            job_id,
-            datetime
+            data['owner_email'],
+            data['job_id'],
+            data['created_datetime']
             
             
         ))
