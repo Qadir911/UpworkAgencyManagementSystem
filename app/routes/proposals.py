@@ -24,9 +24,15 @@ def proposals():
 def proposal_form(action):
 
     jobs = get_jobs()
+    if not jobs:
+        #add pop instead of 404 and redirect to main proposals page
+        return render_template('404.html')
     print(jobs)
 
     users = get_users()
+    if not users:
+        #add pop instead of 404 and redirect to main proposals page
+        return render_template('404.html')
 
     if action == 'add':
         return render_template("proposals/proposalForm.html",action=action,jobs=jobs,users=users)
@@ -35,16 +41,22 @@ def proposal_form(action):
         owner_email = request.args.get('owner_email')
         print(owner_email)
         if not owner_email:
+            #add validation and display pop up that owner email not found, redirect to main proposals page
+            #dont redirect to 404
             return render_template('404.html')
         
         job_id = request.args.get('job_id')
         print(job_id)
         if not job_id:
+            #add validation and display pop up that owner email not found, redirect to main proposals page
+            #dont redirect to 404
             return render_template('404.html')
         
         proposal = get_proposal_by_email(owner_email,job_id)
         print(proposal)
         if not proposal:
+            #add validation and display pop up that proposal not found, redirect to main proposals page
+            #dont redirect to 404
             return render_template('404.html')
         
         return render_template("proposals/proposalForm.html",action=action,proposal = proposal,jobs=jobs,users=users)
@@ -64,11 +76,23 @@ def submit_proposal(action):
 
         print(data,"data posted")
 
-        if action=='add':
+        proposal_found = get_proposal_by_email(data['owner_email'], data['job_id'])
+
+        if action=='add' and proposal_found == None:
+            #add validation here to send a response to the front end to display that the proposal
+            #can not be created/edited as the entry already exists
+            #remove 404,just display pop up
+            if proposal_found != None:
+                return render_template('404.html')
+            
+
+            #add validation
             create_proposal(data)
         elif action=='edit':
+            #add validation
             edit_proposal(data)
         else:
+            #enter correct url for 404
             return render_template('404.html')
 
         response = make_response('',204)

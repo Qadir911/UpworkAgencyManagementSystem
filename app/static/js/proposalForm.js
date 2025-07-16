@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded',function(){
-    form = document.querySelector('form');
+    const form = document.querySelector('form');
     const fields = [
          'owner_email',
          'job_id',
          'date',
+         'content'
     ]
 
     fields.forEach(field=>{
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const owner_email = document.getElementById('owner_email').value.trim();
         const job_id = document.getElementById('job_id').value.trim();
         const date = document.getElementById('date').value.trim();
+        const content = document.getElementById('content').value.trim();
 
         const emailPatternRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -43,7 +45,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
         //job_id validation
         if(job_id == ''){
-            document.getElementById('job_id').textContent = 'Job ID is required';
+            document.getElementById('job_id_error').textContent = 'Job ID is required';
             valid = false;
         }
         else{
@@ -59,6 +61,13 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('date_error').textContent = '';
         }
 
+        if(content == ''){
+            document.getElementById('content_error').textContent = 'Content is Required';
+            valid = false;
+        }
+        else{
+            document.getElementById('content_error').textContent = '';
+        }
 
         console.log(valid,"valid");
         if(!valid){
