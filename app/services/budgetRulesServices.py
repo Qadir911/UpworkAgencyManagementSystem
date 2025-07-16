@@ -166,7 +166,7 @@ def get_rule_by_status(status):
         query = "SELECT * FROM budget_rules WHERE status = %s"
         cursor.execute(query, (status,))
 
-        rows = cursor.fetchone()
+        rows = cursor.fetchall()
 
         column_names = []
         for column in cursor.description:

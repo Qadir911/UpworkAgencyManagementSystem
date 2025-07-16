@@ -1,18 +1,19 @@
-from flask import request
+from flask import make_response, request, session
 from google import genai
 from dotenv import load_dotenv
 import os
 from app.services.jobServices import get_jobs
 from app.services.proposalServices import create_proposal
-import datetime
-
+from datetime import datetime
+from app import app
 # The client gets the API key from the environment variable `GEMINI_API_KEY`.
 
 load_dotenv()
 
-def generate_proposals():
-    api_key = os.environ.get('GEMINI_KEY')
+api_key = os.environ.get('GEMINI_KEY')
 
+@app.route('/generate-proposals', methods=['POST'])
+def generate_proposals():
     client = genai.Client(api_key=api_key)
     print(f"Current working directory: {os.getcwd()}")
     try:
@@ -44,13 +45,17 @@ def generate_proposals():
             model="gemini-2.5-flash", contents=prompt
         )
         print(response.text)
-        """data={
-            'owner_email' : session['owner_email'],
+        data={
+            'owner_email' : session.get('email'),
             'job_id' : job['job_id'],
             'date': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-            'content':response.text
+            'content':response.text,
+            'acceptance_status':'Pending',
+            'deleted' : 'No'
             }
         try:
             create_proposal(data)
         except Exception as e:
-            print(e)"""
+            print(e)
+
+

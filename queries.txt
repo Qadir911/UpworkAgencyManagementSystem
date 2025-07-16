@@ -51,3 +51,9 @@ ADD COLUMN acceptance_status VARCHAR(100);
 
 ALTER TABLE proposal
 ADD COLUMN deleted VARCHAR(100);
+
+
+--------------------------------------------
+
+
+ALTER TABLE proposal MODIFY content LONGTEXT;

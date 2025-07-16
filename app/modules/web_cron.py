@@ -1,4 +1,3 @@
-
 """import undetected_chromedriver as uc
 
 from selenium.webdriver.support.ui import WebDriverWait
@@ -56,6 +55,54 @@ def scrape():
     driver.get("https://www.upwork.com/ab/account-security/login")
 
     #driver.get("https://www.upwork.com/nx/jobs/search/")
+
+
+    email_path  = "//input[@id='login_username']"
+    continue_button_path = "//button[@id='login_password_continue']"
+    password_path  = "//input[@id='login_password']"
+    login_button_path = "//button[@id='login_control_continue']"
+
+    try:
+        email_element = EC.visibility_of_element_located((By.XPATH,email_path))
+        email_input =wait.until(email_element)
+        hover_and_click(driver,email_input)
+        enter_keys_with_random_delays(email_input,email)
+    except Exception as e:
+        print("Error in entering the email",e)
+
+    try:
+        continue_button_element = EC.visibility_of_element_located((By.XPATH,continue_button_path))
+        continue_button = wait.until(continue_button_element)
+        hover_and_click(driver,continue_button)
+    except Exception as e:
+        print("Error in clicking the continue button",e)
+
+    try:     
+        password_element = EC.visibility_of_element_located((By.XPATH,password_path))
+        password_input = wait.until(password_element)
+        hover_and_click(driver,password_input)
+        enter_keys_with_random_delays(password_input,password)
+    except Exception as e:
+        print("Error in entering the password",e)
+
+    try:
+        login_button_element = EC.visibility_of_element_located((By.XPATH,login_button_path))
+        login_button = wait.until(login_button_element)
+        hover_and_click(driver,login_button)
+    except Exception as e:
+        print("Error in clicking the login button",e)
+
+    time.sleep(10)
+    current_url = driver.current_url
+
+    if current_url:
+        print('Login Successful')
+    else:
+        print('Login Failed')
+        driver.quit()
+        exit()
+
+    time.sleep(10)
 
 
 
@@ -298,4 +345,4 @@ try:
 except Exception as e:
     print(e)
 
-"""
+    """

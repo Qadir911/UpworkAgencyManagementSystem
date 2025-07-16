@@ -21,7 +21,7 @@
         <div>
             <div>
                 <label for="assigned_to_email">Assigned To</label>
-                <select id="assigned_to_email" name="assigned_to_email">
+                <select id="assigned_to_email" name="assigned_to_email" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>
                     {% for member in all_users %}
                     <option value="{{member.email}}" 
                     {% if task and task.assigned_to_email == member.email %}selected {% endif %}>
@@ -51,7 +51,7 @@
 
             <div>
                 <label>Deadline Datetime</label>
-                <input type="datetime-local" name="deadline_datetime" id="deadline_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}"/>
+                <input type="datetime-local" name="deadline_datetime" id="deadline_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}" {% if session.get('role') == 'Team Member' %} disabled {% endif %}/>
                 <p id="deadline_datetime_error" class="error"></p>
             </div>
             
@@ -67,7 +67,7 @@
             
             <div>
                 <label for="priority">Prirority</label>
-                <select id="priority" name="priority">
+                <select id="priority" name="priority" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>
                     <option value="Low" {% if task and task.priority == "Low" %}selected{% endif %}>Low</option>
                     <option value="Mid" {% if task and task.priority == "Mid" %}selected{% endif %}>Mid</option>
                     <option value="High" {% if task and task.priority == "High" %}selected{% endif %}>High</option>
@@ -89,7 +89,7 @@
         <div>
             <div>
                 <label>Description</label>
-                <textarea name="description" id="description">{{ task.description if action=='edit' else '' }}</textarea>
+                <textarea name="description" id="description" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>{{ task.description if action=='edit' else '' }}</textarea>
                 <p id="description_error" class="error"></p>
             </div>
              <input type="hidden" id="owner_email" name="owner_email" value="{{task.owner_email if action=='edit' else ''}}">
