@@ -101,7 +101,7 @@ def get_projects():
                 project_dict[column_name] = values
             projects.append(project_dict)
 
-        print(projects)
+        
         return projects
     except Exception as e:
         print("Error fetching data from DB: ",e)

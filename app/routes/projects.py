@@ -13,18 +13,8 @@ from datetime import datetime
 def projects():
     try:
         projects = get_projects()
-        print(projects)
-        jobs_dict = {}
 
-        for project in projects: 
-            job  = get_job_by_id(project['job_id'])
-            if job!=None:
-                jobs_dict[job['job_id']] = job['title']
-
-
-        print(jobs_dict, "job dictionary")
-
-        return render_template("projects/projects.html",projects = projects,jobs= jobs_dict)
+        return render_template("projects/projects.html",projects = projects)
     except Exception as e:
         print("Error: ", e)
 
@@ -42,8 +32,18 @@ def project_form(action):
 
     print(proposals)
 
+    jobs_dict = {}
+
+    for proposal in proposals: 
+        job  = get_job_by_id(proposal['job_id'])
+        if job!=None:
+            jobs_dict[job['job_id']] = job['title']
+
+
+    print(jobs_dict, "job dictionary")
+
     if action == 'add':
-        return render_template("projects/projectForm.html",action=action,proposals=proposals)
+        return render_template("projects/projectForm.html",action=action,proposals=proposals,jobs=jobs_dict)
     
     elif action == 'edit':
         owner_email = request.args.get('owner_email')
@@ -82,6 +82,18 @@ def submit_project(action):
         }
 
         print(data,"formdata")
+
+        proposals = get_accepted_proposals('Accepted')
+        if not proposals:
+            print('not found')
+            #add pop up instead of 404 - proposals not found
+            #return render_template('404.html')
+
+        print(proposals)
+
+        for proposal in proposals:
+            if proposal['job_id'] == data['job_id']:
+                data['owner_email'] = proposal['owner_email']
 
         if action=='add':
             create_project(data)

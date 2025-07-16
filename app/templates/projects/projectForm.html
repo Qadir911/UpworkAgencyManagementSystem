@@ -20,8 +20,9 @@
                 <label for="job_id">Associated Proposal</label>
                 <select id="job_id" name="job_id">
                     {% for proposal in proposals %}
-                    <option value="{{proposal.job_id}}" {% if projects and projects.job_id==proposal.job_id %}selected{% endif %}>
-                        {{jobs[proposal.job_id] }}
+                    <option value="{{proposal.job_id}}"  owner-email="{{ proposal.owner_email }}"
+                    {% if projects and projects.job_id==proposal.job_id %}selected{% endif %}>
+                        {{ jobs[proposal.job_id] }} - {{ proposal.owner_email }}
                     </option>
                     {% endfor %}
                 </select>
@@ -40,14 +41,11 @@
         <div>
 
             <div>
-            <div>
                 <label>Description</label>
                 <textarea name="description" id="description">{{ project.description if action=='edit' else '' }}</textarea>
                 <p id="description_error" class="error"></p>
             </div>
-        </div>
-           
-
+            <input type="hidden" id="owner_email" name="owner_email" value="">
         </div>
 
         
