@@ -120,7 +120,7 @@ def get_accepted_proposals(status):
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM proposal Where job_id in (Select job_id from jobs where acceptance_status = %s) and deleted != 'Yes'"
+        get_query = "Select * FROM proposal Where acceptance_status = %s and deleted = 'No'"
 
         cursor.execute(get_query, (status,))
         rows = cursor.fetchall()

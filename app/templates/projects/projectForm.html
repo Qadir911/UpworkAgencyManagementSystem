@@ -15,47 +15,42 @@
     <form class="form" hx-post="{{url_for('submit_project',action=action)}}" hx-target="#form-result"
         hx-swap="innerHTML">
         <div>
-            <div>
-                <label for="owner_email">Owner Email</label>
-                <select id="owner_email" name="owner_email">
-                    {% for proposal in proposals %}
-                    <option value="{{proposal.owner_email}}" {% if project and project.owner_email==proposal.owner_email
-                        %}selected {% endif %}>
-                        {{proposal.owner_email}}
-                    </option>
-                    {% endfor %}
-                </select>
-                <p id="owner_email_error" class="error"></p>
-            </div>
 
             <div>
-                <label for="job_id">Associated Job</label>
+                <label for="job_id">Associated Proposal</label>
                 <select id="job_id" name="job_id">
                     {% for proposal in proposals %}
                     <option value="{{proposal.job_id}}" {% if projects and projects.job_id==proposal.job_id %}selected{% endif %}>
-                        {{proposal.job_id}}
+                        {{jobs[proposal.job_id] }}
                     </option>
                     {% endfor %}
                 </select>
                 <p id="job_id_error" class="error"></p>
             </div>
-        </div>
-        <div>
-            <div>
+
+             <div>
                 <label>Title</label>
                 <input type="text" name="title" id="title" value="{{project.title if action=='edit' else '' }}" />
                 <p id="title_error" class="error"></p>
             </div>
-
         </div>
 
+
+
         <div>
+
+            <div>
             <div>
                 <label>Description</label>
                 <textarea name="description" id="description">{{ project.description if action=='edit' else '' }}</textarea>
                 <p id="description_error" class="error"></p>
             </div>
         </div>
+           
+
+        </div>
+
+        
 
         <button class="button" type="submit">Submit</button>
     </form>
