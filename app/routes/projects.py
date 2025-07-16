@@ -49,20 +49,32 @@ def project_form(action):
     print(filtered_proposals)
     
 
-    jobs_dict = {}
+   
 
-    for proposal in filtered_proposals: 
-        job  = get_job_by_id(proposal['job_id'])
-        if job!=None:
-            jobs_dict[job['job_id']] = job['title']
-
-
-    print(jobs_dict, "job dictionary")
+    
 
     if action == 'add':
+        jobs_dict = {}
+        for proposal in filtered_proposals: 
+            job  = get_job_by_id(proposal['job_id'])
+            if job!=None:
+                jobs_dict[job['job_id']] = job['title']
+
+
+        print(jobs_dict, "job dictionary")
+
+
         return render_template("projects/projectForm.html",action=action,proposals=filtered_proposals,jobs=jobs_dict)
     
     elif action == 'edit':
+        jobs_dict = {}
+        for proposal in proposals: 
+            job  = get_job_by_id(proposal['job_id'])
+            if job!=None:
+                jobs_dict[job['job_id']] = job['title']
+
+
+        print(jobs_dict, "job dictionary")
         owner_email = request.args.get('owner_email')
         if not owner_email:
             #add pop up instead of 404
@@ -83,7 +95,7 @@ def project_form(action):
             print('couldnot find project')
         print(project,"project received")
 
-        return render_template("projects/projectForm.html",action=action, project = project,proposals=filtered_proposals,jobs=jobs_dict)
+        return render_template("projects/projectForm.html",action=action, project = project,proposals=proposals,jobs=jobs_dict)
     else:
         return render_template('404.html')    
     
@@ -93,14 +105,12 @@ def project_form(action):
 def submit_project(action):
     try:
         data={
-        'owner_email' : request.form.get('owner_email'),
         'job_id' : request.form.get('job_id'),
         'title': request.form.get('title'),
         'description': request.form.get('description'),
         'created_at': datetime.now(),
         }
 
-        print(data,"formdata")
 
         proposals = get_accepted_proposals('Accepted')
         if not proposals:
@@ -113,6 +123,7 @@ def submit_project(action):
         for proposal in proposals:
             if proposal['job_id'] == data['job_id']:
                 data['owner_email'] = proposal['owner_email']
+        print(data,"formdata")
 
         if action=='add':
             create_project(data)
