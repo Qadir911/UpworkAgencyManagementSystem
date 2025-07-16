@@ -43,7 +43,7 @@ def edit_user(data):
                 title = %s,
                 hourly_rate = %s,
                 milestone_rate = %s,
-                connects_balance = %s,
+                connects_balance = %s
                 WHERE email = %s
             """
         
@@ -56,7 +56,7 @@ def edit_user(data):
             data['hourly_rate'], 
             data['milestone_rate'], 
             data['connects_balance'], 
-            data['email'],
+            data['email']
         ))
         connection.commit()
     except Exception as e:

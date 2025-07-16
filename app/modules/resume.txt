@@ -1,6 +1,8 @@
+Name: Agency
+
 Results-driven Software Developer with over 5 years of experience designing, developing, and deploying robust web and mobile applications. Proven expertise in Python, JavaScript, and cloud-native solutions. Adept at delivering scalable systems, collaborating in agile environments, and optimizing performance across the stack. Passionate about clean code, automation, and continuous learning.
 
-🧰 Core Skills
+Core Skills
 Languages: Python, JavaScript (ES6+), TypeScript, Java, C#
 
 Frameworks: React, Node.js, Flask, Django, Express, Spring Boot
@@ -17,7 +19,7 @@ Tools: Git, Jira, VSCode, Figma, Linux/Unix
 
 Architecture: REST APIs, Microservices, Serverless, MVC, SOLID
 
-🧠 Professional Experience
+Professional Experience
 Software Engineer
 ABC Tech Solutions, San Francisco, CA
 Jan 2021 – Present
@@ -44,17 +46,17 @@ Authored automated test suites with Jest and Cypress, increasing test coverage f
 
 Mentored junior developers and contributed to internal knowledge-sharing sessions.
 
-🎓 Education
+Education
 B.S. in Computer Science
 Graduated: May 2018
 
-📂 Projects
+Projects
 SmartTask (Open Source) – GitHub
 Task management web app with JWT auth, built using React, Flask, and PostgreSQL. Deployed on Heroku.
 
 DevTrack – Real-time bug tracking tool with WebSocket support, using Node.js, Express, Socket.io, and MongoDB. Supports team collaboration and bug assignment.
 
-🏆 Certifications
+Certifications
 AWS Certified Developer – Associate (2024)
 
 Microsoft Azure Fundamentals (AZ-900)

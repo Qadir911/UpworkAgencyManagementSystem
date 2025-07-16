@@ -59,6 +59,7 @@ def submit_proposal(action):
         'owner_email' : request.form.get('owner_email'),
         'job_id' : request.form.get('job_id'),
         'date': request.form.get('date'),
+        'content' : request.form.get('content'),
         }
 
         print(data,"data posted")

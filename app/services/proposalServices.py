@@ -7,12 +7,12 @@ def create_proposal(data):
 
         insert_query = """
             INSERT INTO proposal (
-                owner_email, job_id, date
-            ) VALUES (%s, %s, %s)
+                owner_email, job_id, date,content
+            ) VALUES (%s, %s, %s,%s)
         """
 
         cursor.execute(insert_query, (
-            data['owner_email'], data['job_id'], data['date']
+            data['owner_email'], data['job_id'], data['date'],data['content']
         ))
         connection.commit()
 
@@ -33,11 +33,13 @@ def edit_proposal(data):
         update_query = """
                 UPDATE proposal
                 SET
+                    content = %s,
                     date = %s
                 WHERE owner_email = %s and job_id = %s
             """
         
         cursor.execute(update_query, (
+            data['content'],
             data['date'],
             data['owner_email'],
             data['job_id'],

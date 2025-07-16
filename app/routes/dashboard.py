@@ -3,6 +3,7 @@ from app import app
 from app.services.jobServices import get_jobs
 
 @app.route('/viewActiveJobs',methods=["GET"])
+
 def active_jobs():
     try:
         jobs = get_jobs()

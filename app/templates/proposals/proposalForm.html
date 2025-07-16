@@ -50,6 +50,13 @@
                 <input type="date" name="date" id="date" value="{{proposal.date if action=='edit' else '' }}"/>
                 <p id="date_error" class="error"></p>
             </div>
+
+            <div>
+               <label>Content</label>
+            
+                <textarea name="content" id="content">{{ proposal.content if action=='edit' else '' }}</textarea>
+                <p id="date_error" class="error"></p>
+            </div>
             
         </div>
         </div>
