@@ -45,3 +45,9 @@ ADD COLUMN acceptance_status VARCHAR(100) DEFAULT 'Pending';
 ALTER TABLE jobs
 MODIFY COLUMN deadline DATE NULL,
 MODIFY COLUMN date_posted DATE NULL;
+
+ALTER TABLE proposal
+ADD COLUMN acceptance_status VARCHAR(100);
+
+ALTER TABLE proposal
+ADD COLUMN deleted VARCHAR(100);

@@ -3,8 +3,8 @@ from app import app
 from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
 from app.services.projectServices import create_project,get_projects,edit_project,get_project_by_email_and_job_id
-from app.services.proposalServices import get_proposals
-from app.services.jobServices import get_jobs
+from app.services.proposalServices import get_proposals,get_accepted_proposals
+from app.services.jobServices import get_jobs,get_job_by_id
 from datetime import datetime
 
 @app.route('/projects',methods=["GET"])
@@ -14,7 +14,17 @@ def projects():
     try:
         projects = get_projects()
         print(projects)
-        return render_template("projects/projects.html",projects = projects)
+        jobs_dict = {}
+
+        for project in projects: 
+            job  = get_job_by_id(project['job_id'])
+            if job!=None:
+                jobs_dict[job['job_id']] = job['title']
+
+
+        print(jobs_dict, "job dictionary")
+
+        return render_template("projects/projects.html",projects = projects,jobs= jobs_dict)
     except Exception as e:
         print("Error: ", e)
 
@@ -24,7 +34,12 @@ def projects():
 @role_required('Admin')
 def project_form(action):
 
-    proposals = get_proposals()
+    proposals = get_accepted_proposals('Accepted')
+    if not proposals:
+        print('not found')
+        #add pop up instead of 404 - proposals not found
+        #return render_template('404.html')
+
     print(proposals)
 
     if action == 'add':
@@ -33,15 +48,22 @@ def project_form(action):
     elif action == 'edit':
         owner_email = request.args.get('owner_email')
         if not owner_email:
+            #add pop up instead of 404
             return render_template('404.html')
         print(owner_email)
 
         job_id = request.args.get('job_id')
         if not job_id:
+            #add pop up instead of 404
             return render_template('404.html')
         print(job_id)
+
         project = get_project_by_email_and_job_id(owner_email,job_id)
+        if not project:
+            #add pop up instead of 404
+            return render_template('404.html')
         print(project,"project received")
+
         return render_template("projects/projectForm.html",action=action, project = project,proposals=proposals)
     else:
         return render_template('404.html')    

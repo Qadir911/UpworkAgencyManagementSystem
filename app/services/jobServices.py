@@ -25,7 +25,7 @@ def create_job(data):
                 link,
                 status,
                 acceptance_status
-            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s.%s)
+            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s,%s)
         """
 
         data['job_id'] = str(uuid.uuid4())
@@ -94,6 +94,30 @@ def edit_job(data):
             data['client_rating'], data['feasibility_score'],
             data['link'], data['status'], data['acceptance_status'],
             data['job_id']
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating job into DB:", e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def edit_job_acceptance_status(job_id,acceptance_status):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE jobs
+                SET 
+                acceptance_status = %s
+                WHERE job_id = %s
+            """
+        
+        cursor.execute(update_query, (
+            acceptance_status,
+            job_id
         ))
         connection.commit()
     except Exception as e:
