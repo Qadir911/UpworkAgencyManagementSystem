@@ -40,12 +40,16 @@ def budget_rules_form(action):
 @role_required('Admin')
 def submit_budget_rule(action):
     try:
+        connects=request.form.get('connects')
+        min_hourly_rate= request.form.get('min_hourly_rate')
+        max_budget= request.form.get('max_budget')
+        client_payment_history= request.form.get('client_payment_history')
 
         data = {
         'client_rating_threshold': request.form.get('client_rating_threshold'),
-        'connects': request.form.get('connects'),
-        'min_hourly_rate': request.form.get('min_hourly_rate'),
-        'max_budget': request.form.get('max_budget'),
+        'connects': int(connects) if connects else None,
+        'min_hourly_rate': float(min_hourly_rate) if min_hourly_rate else None,
+        'max_budget': float(max_budget) if max_budget else None,
         'category': request.form.get('category'),
         'client_type': request.form.get('client_type'),
         'status': request.form.get('status'),
@@ -53,7 +57,7 @@ def submit_budget_rule(action):
         'expected_by': request.form.get('expected_by'),
         'expertise_level': request.form.get('expertise_level'),
         'client_payment_verification': request.form.get('client_payment_verification'),
-        'client_payment_history': request.form.get('client_payment_history'),
+        'client_payment_history': float(client_payment_history) if client_payment_history else None,
         'skills_required': request.form.get('skills_required'),
 
         }
