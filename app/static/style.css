@@ -191,7 +191,8 @@ body {
 
 .mainTable table {
     width: 100%;
-    border-spacing: 0;
+    border-collapse: separate;
+    border-spacing: 0 25px;
     text-align: left;
 }
 
@@ -208,8 +209,9 @@ body {
 .mainTable td {
     text-align: center;
     font-size: 14px;
-    padding: 1rem;
+    padding: 0rem;
     text-align: left;
+
 }
 
 .form {

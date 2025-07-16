@@ -9,6 +9,8 @@ def active_jobs():
         jobs = get_jobs()
         filtered_jobs = []
         if jobs:
+ 
+            
 
             total_jobs = len(jobs)
 
