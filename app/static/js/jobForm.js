@@ -7,15 +7,13 @@ document.addEventListener('DOMContentLoaded',function(){
         'deadline',
         'date_posted',
         'connects_required',
-        'category',
-        'skills_requested',
-        'stage',
         'expected_cost',
         'expected_earning',
         'client_rating',
         'feasibility_score',
         'link',
-        'status'
+        'status',
+        'acceptance_status'
     ]
 
     fields.forEach(field=>{
@@ -42,9 +40,11 @@ document.addEventListener('DOMContentLoaded',function(){
         const client_rating = parseFloat(document.getElementById('client_rating').value.trim());
         const feasibility_score = parseFloat(document.getElementById('feasibility_score').value.trim());
         const status = document.getElementById('status').value.trim();
+        const acceptance_status = document.getElementById('acceptance_status').value.trim();
         const link = document.getElementById('link').value.trim();
 
-        const urlRegexPattern = /(https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z0-9]{2,}(\.[a-zA-Z0-9]{2,})(\.[a-zA-Z0-9]{2,})?\/[a-zA-Z0-9]{2,}/
+        const urlRegexPattern = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?$/;
+
 
         if(title == ''){
             document.getElementById('title_error').textContent = 'Title is required';
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
 
-        if(expected_cost && expected_cost < 0){
+        if(!isNaN(expected_cost) && expected_cost < 0){
             document.getElementById('expected_cost_error').textContent = 'Expected Cost must not be less than 0';
             valid = false;
         }
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('expected_cost_error').textContent = '';
         }
 
-        if(expected_earning && expected_earning<0){
+        if(!isNaN(expected_earning) && expected_earning < 0){
             document.getElementById('expected_earning_error').textContent = 'Expected Earning is Required';
             valid = false;
         }
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('expected_earning_error').textContent = '';
         }
 
-        if( !NaN(client_rating) &&  (client_rating > 5 || client_rating<0)){
+        if( !isNaN(client_rating) && (client_rating > 5 || client_rating < 0)){
             document.getElementById('client_rating_error').textContent = 'Client Ratings must not be above 5 or less than 0';
             valid = false;
         }
@@ -110,6 +110,14 @@ document.addEventListener('DOMContentLoaded',function(){
         }
         else{
             document.getElementById('status_error').textContent = '';
+        }
+
+        if(acceptance_status == ''){
+            document.getElementById('acceptance_status_error').textContent = 'Status is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('acceptance_status_error').textContent = '';
         }
 
         if(link && !urlRegexPattern.test(link)){
