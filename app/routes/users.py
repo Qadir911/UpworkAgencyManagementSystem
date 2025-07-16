@@ -50,6 +50,10 @@ def user_form(action):
 @role_required('Admin')
 def submit_user(action):
     try:
+        hourly_rate = request.form.get('hourly_rate')
+        milestone_rate = request.form.get('milestone_rate')
+        connects_balance = request.form.get('connects_balance')
+    
         user_data={
         'first_name' : request.form.get('first_name'),
         'last_name' : request.form.get('last_name'),
@@ -57,9 +61,9 @@ def submit_user(action):
         'email' : request.form.get('email'),
         'upwork_profile' : request.form.get('upwork_profile'),
         'title' : request.form.get('title'),
-        'hourly_rate' : request.form.get('hourly_rate'),
-        'milestone_rate' : request.form.get('milestone_rate'),
-        'connects_balance' : request.form.get('connects_balance'),
+        'hourly_rate': float(hourly_rate) if hourly_rate else None,
+        'milestone_rate': float(milestone_rate) if milestone_rate else None,
+        'connects_balance': int(connects_balance) if connects_balance else None,
         'password': request.form.get('password'),
         
         }
