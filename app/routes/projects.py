@@ -24,7 +24,7 @@ def projects():
 @role_required('Admin')
 def project_form(action):
 
-    proposals = get_accepted_proposals()
+    proposals = get_accepted_proposals('Accepted')
     if not proposals:
         #add pop up instead of 404 - proposals not found
         return render_template('404.html')
@@ -51,7 +51,7 @@ def project_form(action):
             #add pop up instead of 404
             return render_template('404.html')
         print(project,"project received")
-        
+
         return render_template("projects/projectForm.html",action=action, project = project,proposals=proposals)
     else:
         return render_template('404.html')    

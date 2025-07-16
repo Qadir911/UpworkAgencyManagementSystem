@@ -120,7 +120,7 @@ def get_accepted_proposals(status):
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM proposal Where job_id in (Select job_id from jobs where acceptance_status = %s) and deleted = 'No'"
+        get_query = "Select * FROM proposal Where job_id in (Select job_id from jobs where acceptance_status = %s) and deleted != 'Yes'"
 
         cursor.execute(get_query, (status,))
         rows = cursor.fetchall()
@@ -139,7 +139,7 @@ def get_accepted_proposals(status):
                 values = row[index]
                 proposal_dict[column_name] = values
             proposals.append(proposal_dict)
-
+        print(proposals)
         return proposals
     except Exception as e:
         print("Error fetching data from DB: ",e)

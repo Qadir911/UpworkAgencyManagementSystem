@@ -25,7 +25,7 @@ def create_job(data):
                 link,
                 status,
                 acceptance_status
-            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s.%s)
+            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s,%s)
         """
 
         data['job_id'] = str(uuid.uuid4())
