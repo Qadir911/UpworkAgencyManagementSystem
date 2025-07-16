@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded',function(){
 
-    form = document.querySelector('form');
+    const form = document.querySelector('form');
     const fields = [
         'client_rating_threshold',
         'connects',
@@ -9,7 +9,8 @@ document.addEventListener('DOMContentLoaded',function(){
         'category',
         'client_type',
         'status',
-        'billing_type'
+        'billing_type',
+        'client_payment_history'
     ]
 
     fields.forEach(field=>{
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const client_type = document.getElementById('client_type').value.trim();
         const status = document.getElementById('status').value.trim();
         const billing_type = document.getElementById('billing_type').value.trim();
+        const client_payment_history = document.getElementById('client_payment_history').value.trim();
 
        
         const rating = parseFloat(client_rating_threshold);
@@ -56,15 +58,15 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('category_error').textContent = '';
         }
 
-         if(parseFloat(min_hourly_rate)<=0){
-            document.getElementById('min_hourly_rate_error').textContent = 'Minimum Hourly Rate is Required';
+         if(min_hourly_rate && parseFloat(min_hourly_rate)<=0){
+            document.getElementById('min_hourly_rate_error').textContent = 'Minimum Hourly Rate must be greater than 0';
             valid = false;
         }
         else{
             document.getElementById('min_hourly_rate_error').textContent = '';
         }
 
-        if(parseFloat(max_budget) <= 0){
+        if(!max_budget || parseFloat(max_budget) <= 0){
             document.getElementById('max_budget_error').textContent = 'Maximum budget is Required';
             valid = false;
         }
@@ -72,15 +74,29 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('max_budget_error').textContent = '';
         }
 
-
-        
-
-        if(status ==''){
-            document.getElementById('client_type_error').textContent = 'Client Type is required';
+        if(!max_budget || parseFloat(max_budget) <= 0){
+            document.getElementById('max_budget_error').textContent = 'Maximum budget is Required';
             valid = false;
         }
         else{
-            document.getElementById('client_type_error').textContent = '';
+            document.getElementById('max_budget_error').textContent = '';
+        }
+
+         if(client_payment_history || parseFloat(client_payment_history) <= 0){
+            document.getElementById('client_payment_history_error').textContent = 'Payment must not be less than 0';
+            valid = false;
+        }
+        else{
+            document.getElementById('client_payment_history_error').textContent = '';
+        }
+        
+
+        if(status ==''){
+            document.getElementById('status_error').textContent = 'Status is required';
+            valid = false;
+        }
+        else{
+            document.getElementById('status_error').textContent = '';
         }
 
         if(billing_type ==''){

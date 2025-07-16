@@ -57,7 +57,7 @@ def submit_budget_rule(action):
         'skills_required': request.form.get('skills_required'),
 
         }
-        print(data)
+        print(data,"check data")
         
         if action == 'add':
             create_rule(data)
