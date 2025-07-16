@@ -1,7 +1,5 @@
-import app
 from app import app
 import os
-from dotenv import load_dotenv
 
 from dotenv import load_dotenv
 load_dotenv(dotenv_path="./.env")

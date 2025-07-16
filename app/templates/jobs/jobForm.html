@@ -97,7 +97,7 @@
 
             <div>
                 <label>Link</label>
-                <input type="url" name="link" id="link" value="{{ job.link if action=='edit' else '' }}"/>
+                <input type="text" name="link" id="link" value="{{ job.link if action=='edit' else '' }}"/>
                 <p id="link_error" class="error"></p>
             </div>
             
@@ -111,6 +111,16 @@
                     <option value="Inactive" {% if job and job.status == "Inactive" %}selected{% endif %}>Inactive</option>
                 </select>
                 <p id="status_error" class="error"></p>
+            </div>
+
+            <div>
+                <label for="acceptance_status">Acceptance Status</label>
+                <select id="acceptance_status" name="acceptance_status">
+                    <option value="Pending" {% if job and job.acceptance_status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="Accepted" {% if job and job.acceptance_status == "Accepted" %}selected{% endif %}>Accepted</option>
+                     <option value="Rejected" {% if job and job.acceptance_status  == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+                <p id="acceptance_status" class="error"></p>
             </div>
              
         </div>

@@ -37,3 +37,11 @@ ADD COLUMN skills_required VARCHAR(100);
 
 ALTER TABLE user
 ADD COLUMN password VARCHAR(100);
+
+
+ALTER TABLE jobs
+ADD COLUMN acceptance_status VARCHAR(100) DEFAULT 'Pending';
+
+ALTER TABLE jobs
+MODIFY COLUMN deadline DATE NULL,
+MODIFY COLUMN date_posted DATE NULL;

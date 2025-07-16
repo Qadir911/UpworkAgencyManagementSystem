@@ -21,10 +21,8 @@
         <thead>
             <tr>
             <th>Title</th>
-            <th>Deadline</th>
-            <th>Stage</th>
-            <th>Feasibility Score</th>
             <th>Status</th>
+            <th>Acceptance Status</th>
             <th>Edit</th>
 
         </tr>
@@ -36,16 +34,10 @@
                     {{job.title}}
                 </td>
                 <td>
-                    {{job.deadline}}
-                </td>
-                <td>
-                    {{job.stage}}
-                </td>
-                <td>
-                    {{job.feasibility_score}}
-                </td>
-                <td>
                     {{job.status}}
+                </td>
+                <td>
+                    {{job.acceptance_status}}
                 </td>
                 <td>
                     <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">

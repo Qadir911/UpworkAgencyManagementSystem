@@ -23,8 +23,9 @@ def create_job(data):
                 client_rating,
                 feasibility_score,
                 link,
-                status
-            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s)
+                status,
+                acceptance_status
+            ) VALUES ( %s, %s, %s, %s, %s, %s, %s, %s,%s, %s, %s, %s, %s, %s, %s.%s)
         """
 
         data['job_id'] = str(uuid.uuid4())
@@ -41,7 +42,7 @@ def create_job(data):
             data['skills_requested'], data['stage'],
             data['expected_cost'], data['expected_earning'],
             data['client_rating'], data['feasibility_score'],
-            data['link'],data['status']
+            data['link'],data['status'], data['acceptance_status']
         ))
         connection.commit()
         
@@ -73,7 +74,8 @@ def edit_job(data):
                 client_rating  = %s,
                 feasibility_score  = %s,
                 link = %s,
-                status = %s
+                status = %s,
+                acceptance_status = %s
                 WHERE job_id = %s
             """
         
@@ -90,7 +92,7 @@ def edit_job(data):
             data['skills_requested'], data['stage'],
             data['expected_cost'], data['expected_earning'],
             data['client_rating'], data['feasibility_score'],
-            data['link'], data['status'],
+            data['link'], data['status'], data['acceptance_status'],
             data['job_id']
         ))
         connection.commit()
@@ -214,7 +216,8 @@ def save_filtered_jobs_to_db(filtered_jobs):
                 'client_rating': job.get('client_rating_threshold', 0),
                 'feasibility_score': None,
                 'link': None, 
-                'status': 'Active'
+                'status': 'Active',
+                'acceptance_status' : 'Pending'
             }
             create_job(job_data)
             print(f"Inserted job: {job_data['title']}")

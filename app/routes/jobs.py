@@ -44,8 +44,8 @@ def submit_job(action):
 
         'title' : request.form.get('title'),
         'description' : request.form.get('description'),
-        'deadline' : request.form.get('deadline'),
-        'date_posted' : request.form.get('date_posted'),
+        'deadline' : None if request.form.get('deadline') == '' else request.form.get('deadline') ,
+        'date_posted' : None if request.form.get('date_posted') == '' else request.form.get('date_posted'),
         'connects_required' : request.form.get('connects_required'),
         'category' : request.form.get('category'),
         'skills_requested' : request.form.get('skills_requested'),
@@ -55,7 +55,8 @@ def submit_job(action):
         'client_rating' : request.form.get('client_rating'),
         'feasibility_score' : request.form.get('feasibility_score'),
         'link': request.form.get('link'),
-        'status': request.form.get('status')
+        'status': request.form.get('status'),
+        'acceptance_status' : request.form.get('acceptance_status'),
         
         }
 
