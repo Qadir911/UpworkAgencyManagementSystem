@@ -44,7 +44,10 @@
                     </a>
                 </td>
                 <td>
-                    <a href="" class="buttonIcon">
+                    <a href="#" class="buttonIcon"
+                    hx-post="{{ url_for('delete_proposal_route') }}"
+                    hx-trigger="click"
+                    hx-vals='{"owner_email": "{{ proposal.owner_email }}", "job_id": "{{ proposal.job_id }}"}'>
                        <i class="fa-regular fa-square-minus"></i>
                     </a>
                 </td>
@@ -53,5 +56,5 @@
         </tbody>
     </table>
 </div>
-
+<script src="https://unpkg.com/htmx.org"></script>
 {% endblock %}

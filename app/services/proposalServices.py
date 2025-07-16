@@ -7,12 +7,12 @@ def create_proposal(data):
 
         insert_query = """
             INSERT INTO proposal (
-                owner_email, job_id, date,content,acceptance_status
-            ) VALUES (%s, %s, %s,%s,%s)
+                owner_email, job_id, date,content,acceptance_status,deleted
+            ) VALUES (%s, %s, %s,%s,%s,%s)
         """
 
         cursor.execute(insert_query, (
-            data['owner_email'], data['job_id'], data['date'],data['content'],data['acceptance_status']
+            data['owner_email'], data['job_id'], data['date'],data['content'],data['acceptance_status'],'No'
         ))
         connection.commit()
         return {'status':200}
@@ -60,7 +60,7 @@ def get_proposals():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM proposal"
+        get_query = "Select * FROM proposal Where deleted = 'No'"
 
         cursor.execute(get_query)
         rows = cursor.fetchall()
@@ -91,7 +91,7 @@ def get_proposal_by_email(owner_email,job_id,delcheck):
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        query = "SELECT * FROM proposal  WHERE owner_email = %s and job_id = %s and delcheck = %s" 
+        query = "SELECT * FROM proposal  WHERE owner_email = %s and job_id = %s and deleted = %s" 
         cursor.execute(query, (owner_email,job_id,delcheck))
 
         row = cursor.fetchone()
@@ -124,6 +124,7 @@ def get_accepted_proposals(status):
 
         cursor.execute(get_query, (status,))
         rows = cursor.fetchall()
+
 
         column_names = []
         for column in cursor.description:
