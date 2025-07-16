@@ -298,3 +298,43 @@ input[type="text"] {
     border-radius: 8px;
 
 }
+
+
+.userMenu {
+    position: relative;
+}
+
+#userIcon {
+    height: 50px;
+    width: 50px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.dropdownMenu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 100;
+    min-width: 160px;
+}
+
+.dropdownMenu a {
+    display: flex
+;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 12px;
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+}
+
+.dropdownMenu a:hover {
+    background-color: #f0f0f0;
+}
