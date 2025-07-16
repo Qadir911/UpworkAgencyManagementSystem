@@ -7,18 +7,18 @@ def create_proposal(data):
 
         insert_query = """
             INSERT INTO proposal (
-                owner_email, job_id, date,content
-            ) VALUES (%s, %s, %s,%s)
+                owner_email, job_id, date,content,acceptance_status
+            ) VALUES (%s, %s, %s,%s,%s)
         """
 
         cursor.execute(insert_query, (
-            data['owner_email'], data['job_id'], data['date'],data['content']
+            data['owner_email'], data['job_id'], data['date'],data['content'],data['acceptance_status']
         ))
         connection.commit()
-
+        return {'status':200}
     except Exception as e:
-         print("Error inserting skill into DB:", e)
-         
+        print("Error inserting proposal into DB:", e)
+        return {'status':500}
     finally:
         cursor.close()
         connection.close()
@@ -34,19 +34,23 @@ def edit_proposal(data):
                 UPDATE proposal
                 SET
                     content = %s,
-                    date = %s
+                    date = %s,
+                    acceptance_status = %s
                 WHERE owner_email = %s and job_id = %s
             """
         
         cursor.execute(update_query, (
             data['content'],
             data['date'],
+            data['acceptance_status'],
             data['owner_email'],
             data['job_id'],
         ))
         connection.commit()
+        return {'status':200}
     except Exception as e:
         print("Error updating proposal into DB:", e)
+        return {'status':500}
     finally:
         cursor.close()
         connection.close()
@@ -82,13 +86,13 @@ def get_proposals():
         cursor.close()
         connection.close()
 
-def get_proposal_by_email(owner_email,job_id):
+def get_proposal_by_email(owner_email,job_id,delcheck):
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        query = "SELECT * FROM proposal  WHERE owner_email = %s and job_id = %s"
-        cursor.execute(query, (owner_email,job_id))
+        query = "SELECT * FROM proposal  WHERE owner_email = %s and job_id = %s and delcheck = %s" 
+        cursor.execute(query, (owner_email,job_id,delcheck))
 
         row = cursor.fetchone()
 
@@ -106,6 +110,64 @@ def get_proposal_by_email(owner_email,job_id):
     
     except Exception as e:
         print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def get_accepted_proposals(status):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        get_query = "Select * FROM proposal Where job_id in (Select job_id from jobs where acceptance_status = %s) and deleted = 'No'"
+
+        cursor.execute(get_query, (status,))
+        rows = cursor.fetchall()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+        
+        proposals = []
+
+        for row in rows:
+            proposal_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                proposal_dict[column_name] = values
+            proposals.append(proposal_dict)
+
+        return proposals
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+def delete_proposal(owner_email,job_id,deleted):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE proposal
+                SET
+                    deleted = %s
+                WHERE owner_email = %s and job_id = %s
+            """
+        
+        cursor.execute(update_query, (
+            deleted,
+            owner_email,
+            job_id
+        ))
+        connection.commit()
+        return {'status':200}
+    except Exception as e:
+        print("Error deleting proposal into DB:", e)
+        return {'status':500}
     finally:
         cursor.close()
         connection.close()

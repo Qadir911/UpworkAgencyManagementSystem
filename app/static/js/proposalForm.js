@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded',function(){
          'owner_email',
          'job_id',
          'date',
-         'content'
+         'content',
+         'acceptance_status'
     ]
 
     fields.forEach(field=>{
@@ -27,6 +28,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const job_id = document.getElementById('job_id').value.trim();
         const date = document.getElementById('date').value.trim();
         const content = document.getElementById('content').value.trim();
+        const acceptance_status = document.getElementById('acceptance_status').value.trim();
 
         const emailPatternRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -67,6 +69,14 @@ document.addEventListener('DOMContentLoaded',function(){
         }
         else{
             document.getElementById('content_error').textContent = '';
+        }
+
+         if(acceptance_status == ''){
+            document.getElementById('acceptance_status_error').textContent = 'Acceptance Status is Required';
+            valid = false;
+        }
+        else{
+            document.getElementById('acceptance_status_error').textContent = '';
         }
 
         console.log(valid,"valid");

@@ -3,7 +3,7 @@ from app import app
 from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
 from app.services.projectServices import create_project,get_projects,edit_project,get_project_by_email_and_job_id
-from app.services.proposalServices import get_proposals
+from app.services.proposalServices import get_proposals,get_accepted_proposals
 from app.services.jobServices import get_jobs
 from datetime import datetime
 
@@ -24,7 +24,10 @@ def projects():
 @role_required('Admin')
 def project_form(action):
 
-    proposals = get_proposals()
+    proposals = get_accepted_proposals()
+    if not proposals:
+        #add pop up instead of 404 - proposals not found
+        return render_template('404.html')
     print(proposals)
 
     if action == 'add':
@@ -33,15 +36,22 @@ def project_form(action):
     elif action == 'edit':
         owner_email = request.args.get('owner_email')
         if not owner_email:
+            #add pop up instead of 404
             return render_template('404.html')
         print(owner_email)
 
         job_id = request.args.get('job_id')
         if not job_id:
+            #add pop up instead of 404
             return render_template('404.html')
         print(job_id)
+
         project = get_project_by_email_and_job_id(owner_email,job_id)
+        if not project:
+            #add pop up instead of 404
+            return render_template('404.html')
         print(project,"project received")
+        
         return render_template("projects/projectForm.html",action=action, project = project,proposals=proposals)
     else:
         return render_template('404.html')    

@@ -19,7 +19,7 @@
         <div>
            <div>
                 <label for="owner_email">Owner Email</label>
-                <select id="owner_email" name="owner_email">
+                <select id="owner_email" name="owner_email" {% if action == 'edit' %}disabled{% endif %}>
                     {% for user in users %}
                     <option value="{{user.email}}" 
                     {% if proposal and proposal.owner_email == user.email %}selected{% endif %}>
@@ -31,8 +31,8 @@
             </div>
 
             <div>
-                <label for="job_id">Associated Job</label>
-                <select id="job_id" name="job_id">
+                <label for="job_id" >Associated Job</label>
+                <select id="job_id" name="job_id"  {% if action == 'edit' %}disabled{% endif %}>
                     {% for job in jobs %}
                     <option value="{{job.job_id}}" 
                     {% if proposal and proposal.job_id == job.job_id %}selected{% endif %}>
@@ -41,6 +41,7 @@
                     {% endfor %}
                 </select>
                 <p id="job_id_error" class="error"></p>
+
             </div>
             
         </div>
@@ -51,14 +52,34 @@
                 <p id="date_error" class="error"></p>
             </div>
 
+             <div>
+                <label for="acceptance_status">Acceptance Status</label>
+                <select id="acceptance_status" name="acceptance_status">
+                    <option value="Pending" {% if proposal and proposal.acceptance_status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="Accepted" {% if proposal and proposal.acceptance_status == "Accepted" %}selected{% endif %}>Accepted</option>
+                     <option value="Rejected" {% if proposal and proposal.acceptance_status  == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+                <p id="acceptance_status_error" class="error"></p>
+            </div>
+            
+        </div>
+
+        <div>
             <div>
                <label>Content</label>
             
                 <textarea name="content" id="content">{{ proposal.content if action=='edit' else '' }}</textarea>
                 <p id="content_error" class="error"></p>
             </div>
-            
+
+             {% if action == 'edit' %}
+                    <input type="hidden" id="job_id" name="job_id" value="{{ proposal.job_id }}">
+                    <input type="hidden" id="owner_email" name="owner_email" value="{{ proposal.owner_email }}">
+            {% endif %}
+
+
         </div>
+
         </div>
         
         

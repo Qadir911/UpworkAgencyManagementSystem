@@ -45,7 +45,7 @@ def generate_proposals():
         )
         print(response.text)
         """data={
-            'owner_email' : request.form.get('owner_email'),
+            'owner_email' : session['owner_email'],
             'job_id' : job['job_id'],
             'date': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
             'content':response.text

@@ -102,6 +102,30 @@ def edit_job(data):
         cursor.close()
         connection.close()
 
+
+def edit_job_acceptance_status(job_id,acceptance_status):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE jobs
+                SET 
+                acceptance_status = %s
+                WHERE job_id = %s
+            """
+        
+        cursor.execute(update_query, (
+            acceptance_status,
+            job_id
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating job into DB:", e)
+    finally:
+        cursor.close()
+        connection.close()
+
 def get_jobs():
     try:
         connection = get_db_connection()

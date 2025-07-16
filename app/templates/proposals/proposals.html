@@ -26,6 +26,7 @@
             <th>Owner Email</th>
             <th>Date</th>
             <th>Edit</th>
+            <th>Delete</th>
         </tr>
         </thead>
         <tbody>
@@ -40,6 +41,11 @@
                 <td>
                     <a href="{{ url_for('proposal_form', action='edit') }}?owner_email={{ proposal.owner_email }}&job_id={{ proposal.job_id }}" class="buttonIcon">
                        <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+                <td>
+                    <a href="" class="buttonIcon">
+                       <i class="fa-regular fa-square-minus"></i>
                     </a>
                 </td>
             </tr>
