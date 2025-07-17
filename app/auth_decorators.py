@@ -18,10 +18,20 @@ def role_required(*allowed_roles):
                 return redirect(url_for('login'))
             
             user_role = session.get('role')
-            if user_role not in allowed_roles:
-                abort(403)
+
+            if user_role in allowed_roles:
+                return f(*args,**kwargs)
+
+            if user_role == 'Admin':
+                return redirect(url_for('users'))
+            elif user_role == 'Manager':
+                return redirect(url_for('tasks'))
+            elif user_role == 'Team Member':
+                return redirect(url_for('tasks'))
+            else:
+                return redirect(url_for('login')) 
             
-            return f(*args,**kwargs)
+            
         return decorated_function
     return decorator
 

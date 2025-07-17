@@ -2,7 +2,7 @@ from flask import render_template, request, redirect, url_for, session
 from app import app
 from app.services.loginServices import check_credentials,get_user_role
 
-@app.route('/login', methods=['GET', 'POST'])
+@app.route('/', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         email = request.form.get('email')

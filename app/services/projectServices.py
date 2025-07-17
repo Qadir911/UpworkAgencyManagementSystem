@@ -140,3 +140,38 @@ def get_project_by_email_and_job_id(owner_email,job_id):
     finally:
         cursor.close()
         connection.close()
+
+def get_projects_by_email(email):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        query = "SELECT * FROM project WHERE owner_email=%s "
+        cursor.execute(query, (email,))
+
+        rows = cursor.fetchall()
+
+        if not rows:
+            print("not found")
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+
+        projects = []
+
+        for row in rows:
+            project_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                project_dict[column_name] = values
+            projects.append(project_dict)
+
+        
+        return projects
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
