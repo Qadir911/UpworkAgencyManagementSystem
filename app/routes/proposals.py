@@ -27,13 +27,13 @@ def proposal_form(action):
     jobs = get_jobs()
     if not jobs:
         #add pop instead of 404 and redirect to main proposals page
-        return render_template('404.html')
+        print('no jobs found')
     print(jobs)
 
     users = get_users()
     if not users:
         #add pop instead of 404 and redirect to main proposals page
-        return render_template('404.html')
+        print('no users found')
 
     if action == 'add':
         return render_template("proposals/proposalForm.html",action=action,jobs=jobs,users=users)
@@ -52,14 +52,14 @@ def proposal_form(action):
         if not job_id:
             #add validation and display pop up that owner email not found, redirect to main proposals page
             #dont redirect to 404
-            return render_template('404.html')
+            print('no job id found')
         
         proposal = get_proposal_by_email(owner_email,job_id,"No")
         print(proposal)
         if not proposal:
             #add validation and display pop up that proposal not found, redirect to main proposals page
             #dont redirect to 404
-            return render_template('404.html')
+            print('no proposal found')
         
         return render_template("proposals/proposalForm.html",action=action,proposal = proposal,jobs=jobs,users=users)
     

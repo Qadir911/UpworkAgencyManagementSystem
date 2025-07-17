@@ -5,13 +5,18 @@
     <div class="contentTitle">
         Task Management
     </div>
-    <div class="addSearch">
-        <a href=
-        "{{ url_for('task_form', action='add') }}" 
-        class="buttonIcon">
+    <div class="addSearch" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>
+       {% if session.get('role') != 'Team Member' %}
+        <a href="{{ url_for('task_form', action='add') }}" class="buttonIcon">
             <i class="fa-regular fa-square-plus"></i>
             Add Task
         </a>
+        {% else %}
+            <a class="buttonIcon">
+                <i class="fa-regular fa-square-plus"></i>
+                Add Task
+            </a>
+        {% endif %}
         
     </div>
     

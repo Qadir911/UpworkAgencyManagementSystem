@@ -1,8 +1,8 @@
-from flask import Flask, render_template, request,make_response,url_for
+from flask import Flask, render_template, request,make_response, session,url_for
 from app import app
 from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
-from app.services.taskServices import create_task,get_tasks,edit_task,get_task
+from app.services.taskServices import create_task,get_tasks,edit_task,get_task,get_tasks_by_email,edit_status
 from app.services.jobServices import get_job_by_id
 from app.services.userServices import get_user_by_role
 from app.services.projectServices import get_project_by_job_id
@@ -11,11 +11,18 @@ from datetime import datetime
 
 @app.route('/tasks',methods=["GET"])
 @login_required
-@role_required('Admin','Project Managers','Team Members')
+@role_required('Admin','Manager','Team Member')
 def tasks():
     try:
-        tasks = get_tasks()
-        print(tasks)
+        if session.get('role') == 'Admin' or session.get('role') == 'Project Managers':
+            tasks = get_tasks()
+            print(tasks)
+        else:
+            email = session.get('email')
+            if email != None:
+                tasks = get_tasks_by_email(email)
+            else:
+                tasks = []
         return render_template("tasks/tasks.html",tasks = tasks)
     except Exception as e:
         print("Error: ", e)
@@ -23,7 +30,7 @@ def tasks():
 
 @app.route('/task-form/<action>',methods=["GET"])
 @login_required
-@role_required('Admin','Project Managers','Team Members')
+@role_required('Admin','Manager','Team Member')
 def task_form(action):
 
     projects = get_projects()
@@ -64,7 +71,7 @@ def task_form(action):
 
 @app.route('/submit-task/<action>',methods=["POST"])
 @login_required
-@role_required('Admin','Project Managers','Team Members')
+@role_required('Admin','Manager','Team Member')
 def submit_task(action):
     try:
         
@@ -94,7 +101,11 @@ def submit_task(action):
             data['created_datetime'] = request.form.get('created_datetime')
             data['owner_email'] = request.form.get('owner_email')
             data['job_id'] = request.form.get('job_id')
-            edit_task(data)
+            role = session.get('role')
+            if role == 'Admin' or role=='Manager':
+                edit_task(data)
+            else:
+                edit_status(data)
         else:
             return render_template('404.html')
 

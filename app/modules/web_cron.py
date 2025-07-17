@@ -1,5 +1,4 @@
-
-"""import undetected_chromedriver as uc
+import undetected_chromedriver as uc
 
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -56,6 +55,54 @@ def scrape():
     driver.get("https://www.upwork.com/ab/account-security/login")
 
     #driver.get("https://www.upwork.com/nx/jobs/search/")
+
+
+    email_path  = "//input[@id='login_username']"
+    continue_button_path = "//button[@id='login_password_continue']"
+    password_path  = "//input[@id='login_password']"
+    login_button_path = "//button[@id='login_control_continue']"
+
+    try:
+        email_element = EC.visibility_of_element_located((By.XPATH,email_path))
+        email_input =wait.until(email_element)
+        hover_and_click(driver,email_input)
+        enter_keys_with_random_delays(email_input,email)
+    except Exception as e:
+        print("Error in entering the email",e)
+
+    try:
+        continue_button_element = EC.visibility_of_element_located((By.XPATH,continue_button_path))
+        continue_button = wait.until(continue_button_element)
+        hover_and_click(driver,continue_button)
+    except Exception as e:
+        print("Error in clicking the continue button",e)
+
+    try:     
+        password_element = EC.visibility_of_element_located((By.XPATH,password_path))
+        password_input = wait.until(password_element)
+        hover_and_click(driver,password_input)
+        enter_keys_with_random_delays(password_input,password)
+    except Exception as e:
+        print("Error in entering the password",e)
+
+    try:
+        login_button_element = EC.visibility_of_element_located((By.XPATH,login_button_path))
+        login_button = wait.until(login_button_element)
+        hover_and_click(driver,login_button)
+    except Exception as e:
+        print("Error in clicking the login button",e)
+
+    time.sleep(10)
+    current_url = driver.current_url
+
+    if current_url:
+        print('Login Successful')
+    else:
+        print('Login Failed')
+        driver.quit()
+        exit()
+
+    time.sleep(10)
 
 
 
@@ -158,7 +205,6 @@ def scrape():
         except Exception as e:
             print(e)
             job_extracted["billing_type"] = ''
-        
 
         try:
             max_budget = job.find_element(By.XPATH,".//span[contains(@data-test,\"budget\")]")
@@ -237,43 +283,44 @@ def filter_acc_to_rules(jobs):
             for rule in rules:
                 max_budget_str = jobs_extracted.get("max_budget", "").replace("$", "").replace(",", "").strip()
                 max_budget = float(max_budget_str) if max_budget_str else 0.0
-                if rule.max_budget_rule != None:
-                    if rule.max_budget_rule <= max_budget:
+                if rule['max_budget'] != None:
+                    if rule['max_budget'] <= max_budget:
                         max_budget_approved = True
                 else:
                     max_budget_approved = True
 
-                if rule.client_rating_threshold != None:
+                if rule['client_rating_threshold'] != None:
                     extracted_rating = float(jobs_extracted.get("client_rating_threshold", 0))
-                    if rule.client_rating_threshold <= extracted_rating:
+                    if rule['client_rating_threshold' ]<= extracted_rating:
                         client_rating_threshold_approved = True
                 else:
                     client_rating_threshold_approved = True
 
 
-                if rule.client_payment_verification != None:
-                    if rule.client_payment_verification == 'Yes' and jobs_extracted["payment_verification_status"] == 'Payment verified':
+                if rule['client_payment_verification'] != None:
+                    if rule['client_payment_verification'] == 'Yes' and jobs_extracted["payment_verification_status"] == 'Payment verified':
                         client_payment_verification_approved = True
-                    if rule.client_payment_verification == 'No' and jobs_extracted["payment_verification_status"] == 'Payment unverified':
+                    if rule['client_payment_verification']== 'No' and jobs_extracted["payment_verification_status"] == 'Payment unverified':
                         client_payment_verification_approved = True
                 else:
                     client_payment_verification_approved = True
 
-                if rule.billing_type != None:
-                    if  jobs_extracted["billing_type"].lower() in rule.billing_type.lower():
+                if rule["billing_type"] != None:
+                    if  jobs_extracted["billing_type"].lower() in rule['billing_type'].lower():
                         billing_type_approved = True
                 else:
                     billing_type_approved = True
 
-                if rule.expertise_level != None:
-                    if  jobs_extracted["expertise_level"].lower() in rule.expertise_level.lower():
+                
+                if rule['expertise_level'] != None:
+                    if  jobs_extracted["expertise_level"].lower() in rule['expertise_level'].lower():
                         expertise_level_rule_approved = True
                 else:
                     expertise_level_rule_approved = True
 
-                if rule.skills_required:
+                if rule['skills_required']:
                     for skill in jobs_extracted["skills_required"]:
-                        if skill.lower() in rule.skills_required.lower():
+                        if skill.lower() in rule['skills_required'].lower():
                             skills_required_approved = True
                             break
                 else:
@@ -297,5 +344,3 @@ try:
 
 except Exception as e:
     print(e)
-
-"""

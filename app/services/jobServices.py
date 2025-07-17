@@ -232,7 +232,7 @@ def save_filtered_jobs_to_db(filtered_jobs):
                 'deadline': None,
                 'date_posted': None, 
                 'connects_required': None,  
-                'category': job.get('billing_type', ''),
+                'category': 'Software Developement',
                 'skills_requested': ', '.join(job.get('skills_required', [])),
                 'stage': None,
                 'expected_cost': parse_budget(job.get('max_budget', '')),

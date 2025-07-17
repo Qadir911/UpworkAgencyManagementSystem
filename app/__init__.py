@@ -18,4 +18,9 @@ from app.routes import login
 from app.routes import dashboard
 from app.routes import budgetRules
 from app.routes import proposals
+from app.routes import powerBi
+from app.routes import projectHistory
+from app.modules import gemini
+from app.modules import email
+#from app.modules import web_cron
 

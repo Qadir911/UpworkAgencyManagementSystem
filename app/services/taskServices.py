@@ -130,3 +130,65 @@ def get_task(owner_email, job_id,created_datetime):
     finally:
         cursor.close()
         connection.close()
+
+
+def get_tasks_by_email(email):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        get_query = "Select * FROM tasks where assigned_to_email = %s"
+
+        cursor.execute(get_query,(email,))
+        rows = cursor.fetchall()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+        
+        tasks = []
+
+        for row in rows:
+            task_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                task_dict[column_name] = values
+            tasks.append(task_dict)
+
+        return tasks
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def edit_status(data):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        print(data)
+        update_query = """
+                UPDATE tasks 
+                SET 
+                completed_datetime  = %s,
+                status = %s
+                WHERE owner_email = %s and job_id = %s and created_datetime = %s
+            """
+        
+        cursor.execute(update_query, (
+            data['completed_datetime'],
+            data['status'],
+            data['owner_email'],
+            data['job_id'],
+            data['created_datetime']
+            
+            
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating user into DB:", e)
+    finally:
+        cursor.close()
+        connection.close()
