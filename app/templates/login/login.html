@@ -19,6 +19,14 @@
       align-items: center;
     }
 
+    .login-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 1rem auto;
+}
     .login-card {
       background-color: white;
       padding: 2.5rem;
@@ -85,8 +93,8 @@
 </head>
 <body>
   <div class="login-card">
-    <h2 class="mb-3">LOGIN</h2>
-    <p class="mb-4">Please enter your Email and Password!</p>
+    <img src="{{ url_for('static', filename='images/logo2.png') }}" alt="Logo" class="login-logo mb-3">
+<h2 class="mb-3">LOGIN</h2>
 
     {% if error %}
       <div class="alert alert-danger">{{ error }}</div>
