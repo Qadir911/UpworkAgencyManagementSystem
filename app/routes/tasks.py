@@ -2,7 +2,7 @@ from flask import Flask, render_template, request,make_response, session,url_for
 from app import app
 from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
-from app.services.taskServices import create_task,get_tasks,edit_task,get_task,get_tasks_by_email,edit_status
+from app.services.taskServices import create_task,get_tasks,edit_task,get_task,get_tasks_by_email,edit_status,delete_task
 from app.services.jobServices import get_job_by_id
 from app.services.userServices import get_user_by_role
 from app.services.projectServices import get_project_by_job_id
@@ -61,7 +61,7 @@ def task_form(action):
             print('created_datetime not found')
         
         task = get_task(email,job_id,created_datetime)
-        print(task)
+        print(task,"task found")
 
         if not task:
             print('task not found')
@@ -114,6 +114,31 @@ def submit_task(action):
         return response
     except Exception as e:
         return str(e),500
+
+
+@app.route('/delete-task',methods=["POST"])
+@login_required
+@role_required('Admin')
+def delete_task_route():
+    try:
+        data={
+        'owner_email' : request.form.get('owner_email'),
+        'job_id' : request.form.get('job_id'),
+        'created_datetime' : request.form.get('created_datetime'),
+        }
+
+        print(data,"data posted in delete form")
+
+        #add validation
+        delete_task(data['owner_email'],data['job_id'],data['created_datetime'])
+
+        response = make_response('',204)
+        response.headers['HX-Redirect'] = url_for('tasks')
+        return response
+    except Exception as e:
+        return str(e),500
+
+    
 
     
 

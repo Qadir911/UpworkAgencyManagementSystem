@@ -24,6 +24,7 @@
             <th>Feasibility Score</th>
             <th>Acceptance Status</th>
             <th>Created At</th>
+            <th>Generate Proposal</th>
             <th>Edit</th>
             <th>Delete</th>
 
@@ -51,9 +52,9 @@
                     {{job.created_at}}
                 </td>
                 <td>
-                    <button class="button">
-                        Generate Proposal
-                    </button>
+                    <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">
+                       <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
                 </td>
                 <td>
                     <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">

@@ -76,7 +76,11 @@ def get_tasks():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM tasks"
+        get_query = """Select t.owner_email, t.job_id, t.created_datetime, t.deadline_datetime, 
+        t.status, t.priority, t.description, p.title , u.first_name, u.last_name
+        FROM tasks t 
+        JOIN Project p on p.owner_email = t.owner_email and p.job_id = t.job_id 
+        JOIN user u on u.email = t.assigned_to_email WHERE t.deleted = 'No' """
 
         cursor.execute(get_query)
         rows = cursor.fetchall()
@@ -202,8 +206,8 @@ def get_tasks_per_project(owner_email,job_id):
         get_query = """Select t.priority, t.status, t.deadline_datetime, p.title , u.first_name, u.last_name
         FROM tasks t 
         JOIN project p on p.owner_email = t.owner_email and p.job_id = t.job_id
-        JOIN user u on u.email = t.owner_email
-        WHERE t.owner_email = %s and t.job_id = %s ORDER BY deadline_datetime ASC"""
+        JOIN user u on u.email = t.assigned_to_email
+        WHERE t.owner_email = %s and t.job_id = %s ORDER BY deadline_datetime ASC WHERE t.deleted = 'No'"""
 
         cursor.execute(get_query,(owner_email,job_id))
         rows = cursor.fetchall()
@@ -225,6 +229,34 @@ def get_tasks_per_project(owner_email,job_id):
         return tasks
     except Exception as e:
         print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def delete_task(owner_email, job_id, date):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+ 
+        update_query = """
+                UPDATE tasks 
+                SET 
+                deleted='Yes'
+                WHERE owner_email = %s and job_id = %s and created_datetime = %s
+            """
+        
+        cursor.execute(update_query, (
+           
+            owner_email,
+            job_id,
+            date
+            
+            
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating user into DB:", e)
     finally:
         cursor.close()
         connection.close()

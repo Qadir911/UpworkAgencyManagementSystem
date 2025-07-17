@@ -25,35 +25,50 @@
     <table>
         <thead>
             <tr>
+            <th>Project</th>
             <th>Assigned To</th>
-            <th>Deadline Date</th>
-            <th>Completed Date</th>
             <th>Priority</th>
+            <th>Deadline Date</th>
             <th>Status</th>
+            <th>Description</th>
             <th>Edit</th>
+            <th>Delete</th>
         </tr>
         </thead>
         <tbody>
             {% for task in tasks %}
             <tr>
+                
                 <td>
-                    {{task.assigned_to_email}}
+                    {{task.title}}
                 </td>
                 <td>
-                    {{task.deadline_datetime}}
-                </td>
-                <td>
-                    {{task.completed_datetime}}
+                    {{task.first_name}} {{task.last_name}}
                 </td>
                 <td>
                     {{task.priority}}
                 </td>
                 <td>
+                    {{task.deadline_datetime}}
+                </td>
+                
+                <td>
                     {{task.status}}
+                </td>
+                <td>
+                    {{task.description}}
                 </td>
                 <td>
                     <a href="{{ url_for('task_form', action='edit') }}?email={{ task.owner_email }}&job_id={{task.job_id}}&created_datetime={{task.created_datetime.strftime('%Y-%m-%dT%H:%M:%S')}}" class="buttonIcon">
                        <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                </td>
+                 <td>
+                    <a href="#" class="buttonIcon"
+                    hx-post="{{ url_for('delete_task_route') }}"
+                    hx-trigger="click"
+                    hx-vals='{"owner_email": "{{ task.owner_email }}", "job_id": "{{ task.job_id }}","created_datetime": "{{ task.created_datetime }}"}'>
+                       <i class="fa-regular fa-square-minus"></i>
                     </a>
                 </td>
             </tr>
@@ -61,5 +76,5 @@
         </tbody>
     </table>
 </div>
-
+<script src="https://unpkg.com/htmx.org"></script>
 {% endblock %}
