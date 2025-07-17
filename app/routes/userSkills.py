@@ -12,7 +12,7 @@ def user_skills():
         email = request.args.get('email')
 
         if not email:
-            return render_template('404.html')
+            print('email not found')
         
         skills = get_skill_by_email(email)
         print(skills,"skillsbyemail")
@@ -28,7 +28,7 @@ def user_skill_form(action):
     email = request.args.get('email')
 
     if not email:
-        return render_template('404.html')
+        print('email not found')
     
     skills = get_skills()
     print(skills,"Skills")
@@ -45,12 +45,12 @@ def user_skill_form(action):
         version = request.args.get('version')
 
         if not version:
-            return render_template('404.html')
+            print('version not found')
 
         skill = get_skill_by_email_and_version(email,version)
 
         if not skill:
-            return render_template('404.html')
+            print('skill not found')
         
         return render_template("userSkills/userSkillsForm.html",action=action,email = email,skill = skill,options=skill_versions)
     

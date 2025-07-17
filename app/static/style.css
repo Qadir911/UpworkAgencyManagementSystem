@@ -219,7 +219,7 @@ body {
 }
 
 .mainTable table tbody tr:nth-child(even) {
-   
+    background-color: whitesmoke;
 }
 
 .mainTable td {
