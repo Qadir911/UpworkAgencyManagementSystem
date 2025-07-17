@@ -23,6 +23,7 @@
             <th>Title</th>
             <th>Edit</th>
             <th>Skills</th>
+            <th>Projects</th>
         </tr>
         </thead>
         <tbody>
@@ -45,6 +46,11 @@
                 <td>
                     <a href="{{ url_for('user_skills') }}?email={{ user.email }}" class="buttonIcon">
                        <i class="fa-regular fa-eye"></i>
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ url_for('user_projects') }}?email={{ user.email }}" class="buttonIcon">
+                        <i class="fa-regular fa-eye"></i>
                     </a>
                 </td>
             </tr>
