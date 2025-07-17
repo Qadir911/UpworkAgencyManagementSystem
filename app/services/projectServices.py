@@ -82,7 +82,7 @@ def get_projects():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM Project"
+        get_query = "Select * FROM Project WHERE deleted = 'No' ORDER BY created_at DESC"
 
         cursor.execute(get_query)
         rows = cursor.fetchall()
@@ -175,3 +175,33 @@ def get_projects_by_email(email):
     finally:
         cursor.close()
         connection.close()
+
+
+def delete_project(owner_email,job_id,deleted):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE project
+                SET
+                    deleted = %s
+                WHERE owner_email = %s and job_id = %s
+            """
+        
+        cursor.execute(update_query, (
+            deleted,
+            owner_email,
+            job_id
+        ))
+        connection.commit()
+        return {'status':200}
+    except Exception as e:
+        print("Error deleting proposal into DB:", e)
+        return {'status':500}
+    finally:
+        cursor.close()
+        connection.close()
+
+
+

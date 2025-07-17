@@ -80,3 +80,6 @@ ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
 
 ALTER TABLE jobs
 ADD COLUMN proposal_generated VARCHAR(100);
+
+ALTER TABLE project
+ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';

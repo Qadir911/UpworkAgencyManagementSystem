@@ -18,23 +18,30 @@
     <table>
         <thead>
             <tr>
-                <th>Owner Email</th>
+                <th>Id</th>
                 <th>Title</th>
                 <th>Created At</th>
+                <th>View Tasks</th>
                 <th>Edit</th>
+                <th>Delete</th>
             </tr>
         </thead>
         <tbody>
             {% for project in projects%}
             <tr>
                 <td>
-                    {{project.owner_email}}
+                    {{ loop.index }}
                 </td>
                 <td>
                     {{project.title}}
                 </td>
                 <td>
                     {{project.created_at}}
+                </td>
+                 <td>
+                    <a href="{{ url_for('project_tasks') }}?owner_email={{ project.owner_email }}&job_id={{project.job_id}}" class="buttonIcon">
+                       <i class="fa-regular fa-eye"></i>
+                    </a>
                 </td>
                 <td>
                     <a href="{{ url_for('project_form', action='edit') }}?owner_email={{ project.owner_email }}&job_id={{project.job_id}}"
@@ -43,10 +50,18 @@
                     </a>
 
                 </td>
+                <td>
+                    <a href="#" class="buttonIcon"
+                    hx-post="{{ url_for('delete_project_route') }}"
+                    hx-trigger="click"
+                    hx-vals='{"owner_email": "{{ project.owner_email }}", "job_id": "{{ project.job_id }}"}'>
+                       <i class="fa-regular fa-square-minus"></i>
+                    </a>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
-
+<script src="https://unpkg.com/htmx.org"></script>
 {% endblock %}

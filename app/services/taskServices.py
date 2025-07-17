@@ -192,3 +192,39 @@ def edit_status(data):
     finally:
         cursor.close()
         connection.close()
+
+
+def get_tasks_per_project(owner_email,job_id):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        get_query = """Select t.priority, t.status, t.deadline_datetime, p.title , u.first_name, u.last_name
+        FROM tasks t 
+        JOIN project p on p.owner_email = t.owner_email and p.job_id = t.job_id
+        JOIN user u on u.email = t.owner_email
+        WHERE t.owner_email = %s and t.job_id = %s ORDER BY deadline_datetime ASC"""
+
+        cursor.execute(get_query,(owner_email,job_id))
+        rows = cursor.fetchall()
+
+        column_names = []
+        for column in cursor.description:
+            column_names.append(column[0])
+        
+        tasks = []
+
+        for row in rows:
+            task_dict = {}
+            for index in range(len(column_names)):
+                column_name = column_names[index]
+                values = row[index]
+                task_dict[column_name] = values
+            tasks.append(task_dict)
+
+        return tasks
+    except Exception as e:
+        print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()

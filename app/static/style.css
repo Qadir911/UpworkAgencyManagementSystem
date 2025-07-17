@@ -357,3 +357,7 @@ input[type="text"] {
 textarea{
     min-width: 82.5vw;
 }
+.link{
+    text-decoration: none;
+    color: #000000;
+}

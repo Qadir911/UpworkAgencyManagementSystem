@@ -1,0 +1,51 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="contentHeader">
+    <div class="contentTitle">
+       {% if tasks and tasks[0].title %}
+            Project Title - {{ tasks[0].title }}
+        {% else %}
+            No Tasks Available
+        {% endif %}
+    </div>
+    
+    
+</div>
+
+<div class="mainTable">
+    <table>
+        <thead>
+            <tr>
+            <th>Assigned To</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Deadline</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks%}
+            <tr>
+                <td>
+                    {{task.first_name}} {{task.last_name}}
+                </td>
+                <td>
+                    {{task.priority}}
+                </td>
+                <td>
+                    {{task.status}}
+                </td>
+                <td>
+                    {{task.deadline_datetime}}
+                </td>
+                <td>
+                    {{task.description}}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
