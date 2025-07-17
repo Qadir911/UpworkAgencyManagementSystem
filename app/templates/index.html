@@ -13,8 +13,8 @@
 <body>
     <div class="sidebar">
         <div class="logo">
-
-        </div>
+    <img src="{{ url_for('static', filename='images/logo1.png') }}" alt="Logo" class="logo-img">
+</div>
         <div class="menu">
             <ul>
                 <li class="{% if request.path == url_for('active_jobs') %}active{% endif %}">

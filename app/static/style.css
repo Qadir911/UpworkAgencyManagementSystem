@@ -33,10 +33,24 @@ body {
 }
 
 .logo {
-    padding: 16px;
-    height: 88px;
+    text-align: center;
+    padding: 20px 0;
+    margin-left: -25px;
 }
 
+.logo-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+/* When sidebar is collapsed */
+.sidebar.collapsed .logo-img {
+    width: 40px;
+    height: 40px;
+}
 .menu {
 
     position: relative;
@@ -91,6 +105,9 @@ body {
 }
 
 .navbar {
+    position: sticky;
+    top: 0; /* This makes it stick to the top */
+    z-index: 1000; /* Ensures it's on top of other elements */
     background-color: white;
     display: flex;
     justify-content: space-between;
@@ -99,7 +116,7 @@ body {
     padding: 10px 2rem;
     flex-wrap: wrap;
     margin-bottom: 1rem;
-
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1); /* Optional: adds a soft shadow */
 }
 
 .navbar img {
