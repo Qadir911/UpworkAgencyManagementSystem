@@ -70,7 +70,7 @@ def get_users():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM User"
+        get_query = "Select * FROM User WHERE email IN (SELECT user_email from relationships Where status = 'Active')"
 
         cursor.execute(get_query)
         rows = cursor.fetchall()

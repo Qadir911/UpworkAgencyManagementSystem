@@ -23,7 +23,7 @@
                 <p id="email_error" class="error"></p>
             </div>
             <div>
-                <label for="skill_version">Skill Version</label>
+                <label for="skill_version">Add Skill</label>
                 <select name="skill_version" id="skill_version">
                     {% for option in options %}
                     <option value="{{option}}">
@@ -35,17 +35,9 @@
             </div>
             
         </div>
-
-        <div>
-            <div>
-                <label>Proficiency</label>
-                <input type="text" name="proficiency" id="proficiency" value="{{skill.proficiency if action=='edit' else '' }}"/>
-                <p id="proficiency_error" class="error"></p>
-            </div>
-        </div>
         
         <div>
-            <button class="button" type="submit">Submit</button>
+            <button class="button" type="submit">Save</button>
         </div>
     </form>
 </div>

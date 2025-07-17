@@ -17,9 +17,8 @@
     <table>
         <thead>
             <tr>
-            <th>Skill Version</th>
-            <th>Proficiency</th>
-            <th>Edit</th>
+            <th>Skill</th>
+            <th>Delete</th>
         </tr>
         </thead>
         <tbody>
@@ -28,12 +27,14 @@
                 <td>
                     {{skill.skill_version}}
                 </td>
+            
+
                 <td>
-                    {{skill.proficiency}}
-                </td>
-                <td>
-                    <a href="{{ url_for('user_skill_form',action='edit') }}?email={{ skill.email }}&version={{skill.skill_version}}" class="buttonIcon">
-                       <i class="fa-regular fa-pen-to-square"></i>
+                    <a href="#" class="buttonIcon"
+                    hx-post="{{ url_for('delete_user_skill_route') }}"
+                    hx-trigger="click"
+                    hx-vals='{"owner_email": "{{ skill.email }}", "skill_version": "{{ skill.skill_version }}"}'>
+                       <i class="fa-regular fa-square-minus"></i>
                     </a>
                 </td>
             </tr>
@@ -41,5 +42,5 @@
         </tbody>
     </table>
 </div>
-
+<script src="https://unpkg.com/htmx.org"></script>
 {% endblock %}

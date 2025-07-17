@@ -86,3 +86,12 @@ ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
 
 ALTER TABLE tasks
 ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
+
+ALTER TABLE user_skills
+DROP COLUMN proficiency;
+
+ALTER TABLE user
+ADD COLUMN status VARCHAR(100) DEFAULT 'Active';
+
+ALTER TABLE user_skills
+ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
