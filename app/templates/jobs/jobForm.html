@@ -23,50 +23,38 @@
                 <p id="title_error" class="error"></p>
             </div>
 
-            <div>
-                <label>Connects Required</label>
-                <input type="number" name="connects_required" id="connects_required" value="{{ job.connects_required if action=='edit' else '' }}"/>
-                <p id="connects_required_error" class="error"></p>
+             <div>
+                <label>Link</label>
+                <input type="text" name="link" id="link" value="{{ job.link if action=='edit' else '' }}"/>
+                <p id="link_error" class="error"></p>
             </div>
+
         </div>
-        <div>
-            <div>
-                <label>Category</label>
-                <input type="text" name="category" id="category" value="{{job.category if action=='edit' else '' }}"/>
-                <p id="category_error" class="error"></p>
-            </div>
-            
-            <div>
-                <label>Skills Requested</label>
-                <input type="text" name="skills_requested" id="skills_requested" value="{{job.skills_requested if action=='edit' else '' }}"/>
-                <p id="skills_requested_error" class="error"></p>
-            </div>
-            
-        </div>
+
         <div>
             <div>
                 <label>Date Posted</label>
                 <input type="date" name="date_posted" id="date_posted" value="{{job.date_posted if action=='edit' else '' }}"/>
                 <p id="date_posted_error" class="error"></p>
             </div>
-            
+
             <div>
-                <label>Deadline</label>
-                <input type="date" name="deadline" id="deadline" value="{{job.deadline if action=='edit' else '' }}"/>
-                <p id="deadline_error" class="error"></p>
+                <label>Created At</label>
+                <input type="date" name="created_at" id="created_at" value="{{current_date if action=='add' else job.created_at}}" readonly/>
+                <p id="created_at_error" class="error"></p>
             </div>
             
         </div>
         <div>
 
             <div>
-                <label>Expected Cost</label>
+                <label>Expected Cost - USD</label>
                 <input type="number" step=".01" name="expected_cost" id="expected_cost" value="{{job.expected_cost if action=='edit' else '' }}"/>
                 <p id="expected_cost_error" class="error"></p>
             </div>
             
             <div>
-                <label>Expected Earning</label>
+                <label>Expected Earning - USD</label>
                 <input type="number" step=".01" name="expected_earning" id="expected_earning" value="{{job.expected_earning if action=='edit' else '' }}"/>
                 <p id="expected_earning_error" class="error"></p>
             </div>
@@ -84,21 +72,6 @@
                 <label>Feasibility Score</label>
                 <input type="number" step="0.1" name="feasibility_score" id="feasibility_score" value="{{job.feasibility_score if action=='edit' else '' }}"/>
                 <p id="feasibility_score_error" class="error"></p>
-            </div>
-            
-        </div>
-
-        <div>
-            <div>
-                 <label>Stage</label>
-                <input type="text" name="stage"  id="stage" value="{{job.stage if action=='edit' else '' }}"/>
-                <p id="stage_error" class="error"></p>
-            </div>
-
-            <div>
-                <label>Link</label>
-                <input type="text" name="link" id="link" value="{{ job.link if action=='edit' else '' }}"/>
-                <p id="link_error" class="error"></p>
             </div>
             
         </div>
@@ -126,6 +99,16 @@
         </div>
 
         <div>
+            
+            <div>
+                <label>Skills Requested</label>
+                 <textarea name="skills_requested" id="skills_requested">{{ job.skills_requested if action=='edit' else '' }}</textarea>
+                <p id="skills_requested_error" class="error"></p>
+            </div>
+            
+        </div>
+
+        <div>
             <div>
                 <label>Description</label>
                 <textarea name="description" id="description">{{ job.description if action=='edit' else '' }}</textarea>
@@ -134,7 +117,7 @@
         </div>
 
         <div>
-            <button class="button" type="submit">Submit</button>
+            <button class="button" type="submit">Save</button>
         </div>
     </form>
 </div>

@@ -4,9 +4,7 @@ document.addEventListener('DOMContentLoaded',function(){
     const fields = [
         'title',
         'description',
-        'deadline',
         'date_posted',
-        'connects_required',
         'expected_cost',
         'expected_earning',
         'client_rating',
@@ -34,16 +32,16 @@ document.addEventListener('DOMContentLoaded',function(){
         //getting form values
         const title = document.getElementById('title').value.trim();
         const description = document.getElementById('description').value.trim();
-        const connects_required = parseInt(document.getElementById('connects_required').value.trim());
         const expected_cost = parseFloat(document.getElementById('expected_cost').value.trim());
         const expected_earning = parseFloat(document.getElementById('expected_earning').value.trim());
         const client_rating = parseFloat(document.getElementById('client_rating').value.trim());
-        const feasibility_score = parseFloat(document.getElementById('feasibility_score').value.trim());
+        const feasibility_score = document.getElementById('feasibility_score').value.trim();
         const status = document.getElementById('status').value.trim();
         const acceptance_status = document.getElementById('acceptance_status').value.trim();
         const link = document.getElementById('link').value.trim();
 
-        const urlRegexPattern = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/[\w\-._~:/?#[\]@!$&'()*+,;=]*)?$/;
+        const urlRegexPattern = /^(https?:\/\/)?((localhost|(\d{1,3}\.){3}\d{1,3})|([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})(:\d+)?(\/[^\s]*)?$/;
+
 
 
         if(title == ''){
@@ -61,14 +59,6 @@ document.addEventListener('DOMContentLoaded',function(){
         }
         else{
             document.getElementById('description_error').textContent = '';
-        }
-
-        if(connects_required && connects_required < 0){
-            document.getElementById('connects_required_error').textContent = 'Connects must not be less than 0';
-            valid = false;
-        }
-        else{
-            document.getElementById('connects_required_error').textContent = '';
         }
 
 
@@ -89,14 +79,18 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
         if( !isNaN(client_rating) && (client_rating > 5 || client_rating < 0)){
-            document.getElementById('client_rating_error').textContent = 'Client Ratings must not be above 5 or less than 0';
+            document.getElementById('client_rating_error').textContent = 'Client Ratings must not be less than 0 or greater than 5';
             valid = false;
         }
         else{
             document.getElementById('client_rating_error').textContent = '';
         }
 
-        if(feasibility_score && feasibility_score<0){
+        if(feasibility_score==''){
+            document.getElementById('feasibility_score_error').textContent = 'Feasibility score is required';
+            valid = false;
+        }
+        else if( feasibility_score<0){
             document.getElementById('feasibility_score_error').textContent = 'Feasibility score should not be less than 0';
             valid = false;
         }
@@ -120,7 +114,12 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('acceptance_status_error').textContent = '';
         }
 
-        if(link && !urlRegexPattern.test(link)){
+        
+        if(link=='' ){
+            document.getElementById('link_error').textContent = 'Link is required';
+            valid = false;
+        }
+        else if(!urlRegexPattern.test(link)){
             document.getElementById('link_error').textContent = 'Link must be of a valid format';
             valid = false;
         }

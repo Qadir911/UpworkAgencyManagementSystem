@@ -56,8 +56,7 @@ def scrape():
 
     #driver.get("https://www.upwork.com/nx/jobs/search/")
 
-
-    email_path  = "//input[@id='login_username']"
+    """email_path  = "//input[@id='login_username']"
     continue_button_path = "//button[@id='login_password_continue']"
     password_path  = "//input[@id='login_password']"
     login_button_path = "//button[@id='login_control_continue']"
@@ -102,8 +101,7 @@ def scrape():
         driver.quit()
         exit()
 
-    time.sleep(10)
-
+    time.sleep(10)"""
 
 
     feed = EC.visibility_of_element_located((By.XPATH,"//div[@class='air3-card-sections feeds-card px-md-0 py-md-0 px-4x pt-5x pb-7x my-5']"))
@@ -128,19 +126,6 @@ def scrape():
 
     print("Job tiles found!")
     print("job_feed_best_macth")
-
-    def scroll_until_no_new_jobs(driver, max_tries=10):
-        last_count = 0
-        for i in range(max_tries):
-            tiles = driver.find_elements(By.XPATH, "//section[@data-ev-sublocation='job_feed_tile']")
-            current_count = len(tiles)
-            print(f"Scroll {i+1}: Found {current_count} jobs")
-            if current_count == last_count:
-                break
-            last_count = current_count
-            human_like_scroll(driver, total_scrolls=10, scroll_pause=0.3, scroll_step=300)
-            time.sleep(1.5)
-
 
     def scroll_until_no_new_job(driver,step=300,scroll_pause=0.3,max_idle_checks=5):
         last_height = 0
@@ -188,16 +173,28 @@ def scrape():
 
     jobs_extracted = []
 
-
     job_title_path = "//h3[@class='my-0 p-sm-right job-tile-title h5']"
     for job in tiles_elements:
         job_extracted = {}
         try:
-            title = job.find_element(By.XPATH,".//h3[contains(@class, 'job-tile-title')]")
+            title = job.find_element(By.XPATH,".//h3[contains(@class, 'job-tile-title')]/a")
             job_extracted["title"] = title.text.strip()
+            job_extracted["link"] = title.get_attribute('href')
+
+            """driver.get(job_extracted["link"])
+            time.sleep(random.uniform(3, 6))
+            sidebar_path = "//div[@class='sidebar air3-card-sections']"
+            sidebar_element = EC.visibility_of_element_located((By.XPATH,sidebar_path))
+            sidebar = wait.until(sidebar_element)
+
+            connects = sidebar.find_element(By.XPATH,".//span[contains(text(), 'Required Connects to submit a proposal:')]/following-sibling::span[1]")
+            job_extracted["connects_required"] = connects.text.strip()"""
+
         except Exception as e:
             print(e)
             job_extracted["title"] = ''
+            job_extracted["link"] = ''
+            #job_extracted["connects_required"] = 0
 
         try:
             billing_type = job.find_element(By.XPATH,".//strong[contains(@data-test='job-type')]")#fixed/hourly
@@ -336,11 +333,12 @@ def filter_acc_to_rules(jobs):
     return filtered_jobs
 
 jobs = scrape()
-filtered_jobs = filter_acc_to_rules(jobs)
+print(jobs)
+"""filtered_jobs = filter_acc_to_rules(jobs)
 
 
 try:
     save_filtered_jobs_to_db(filtered_jobs)
 
 except Exception as e:
-    print(e)
+    print(e)"""

@@ -337,3 +337,6 @@ input[type="text"] {
 .dropdownMenu a:hover {
     background-color: #f0f0f0;
 }
+textarea{
+    min-width: 82.5vw;
+}

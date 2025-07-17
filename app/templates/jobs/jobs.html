@@ -20,8 +20,11 @@
             <tr>
             <th>Title</th>
             <th>Status</th>
+            <th>Feasibility Score</th>
             <th>Acceptance Status</th>
+            <th>Created At</th>
             <th>Edit</th>
+            <th>Delete</th>
 
         </tr>
         </thead>
@@ -34,18 +37,33 @@
                 <td>
                     {{job.status}}
                 </td>
+                 <td>
+                    {{job.feasibility_score}}
+                </td>
                 <td>
                     {{job.acceptance_status}}
+                </td>
+                <td>
+                    {{job.created_at}}
                 </td>
                 <td>
                     <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">
                        <i class="fa-regular fa-pen-to-square"></i>
                     </a>
                 </td>
+                <td>
+                    <a href="#" class="buttonIcon"
+                    hx-post="{{ url_for('delete_job_route') }}"
+                    hx-trigger="click"
+                    hx-vals='{ "job_id": "{{ job.job_id }}"}'>
+                       <i class="fa-regular fa-square-minus"></i>
+                    </a>
+                    
+                </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
-
+<script src="https://unpkg.com/htmx.org"></script>
 {% endblock %}

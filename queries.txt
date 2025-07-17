@@ -59,3 +59,24 @@ ALTER TABLE proposal
 ADD COLUMN content VARCHAR(100);
 
 ALTER TABLE proposal MODIFY content LONGTEXT;
+
+-----------------------------------------------
+
+ALTER TABLE jobs
+DROP COLUMN category;
+
+ALTER TABLE jobs
+DROP COLUMN stage;
+
+ALTER TABLE jobs
+DROP COLUMN deadline;
+
+
+ALTER TABLE jobs
+ADD COLUMN created_at DATE;
+
+ALTER TABLE jobs
+ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
+
+ALTER TABLE jobs
+ADD COLUMN proposal_generated VARCHAR(100);

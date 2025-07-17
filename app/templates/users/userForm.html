@@ -51,7 +51,7 @@
             </div>
             
             <div>
-                <label>title</label>
+                <label>Title</label>
                 <input type="text" name="title" id="title" value="{{user.title if action=='edit' else '' }}"/>
                 <p id="title_error" class="error"></p>
             </div>
@@ -121,18 +121,12 @@
 
         <div>
              <div>
-            <label>Status</label>
-            
-            <button class="status" id="statusButton">
-                {% if status==true %}
-                Activate
-                {% else %}
-                Deactivate
-                {% endif %}
-
-            </button>
-            <input hidden name="status" id="status"  value="{{user.status if action=='edit' else 'Active' }}"/>
-            <p id="status_error" class="error"></p>
+              <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Active" {% if user and user.status == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if user and user.status== "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+                <p id="status_error" class="error"></p>
                
             </div>
         </div>
