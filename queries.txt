@@ -55,5 +55,6 @@ ADD COLUMN deleted VARCHAR(100);
 
 --------------------------------------------
 
-
+ALTER TABLE proposal
+ADD COLUMN content VARCHAR(100);
 ALTER TABLE proposal MODIFY content LONGTEXT;
