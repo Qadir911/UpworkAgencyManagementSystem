@@ -21,7 +21,7 @@
         <div>
             <div>
                 <label for="assigned_to_email">Assigned To</label>
-                <select id="assigned_to_email" name="assigned_to_email">
+                <select id="assigned_to_email" name="assigned_to_email" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>
                     {% for member in all_users %}
                     <option value="{{member.email}}" 
                     {% if task and task.assigned_to_email == member.email %}selected {% endif %}>
@@ -33,12 +33,12 @@
             </div>
             
             <div>
-                 <label for="job_id">Associated Job</label>
-                <select id="job_id" name="job_id">
-                    {% for job in jobs %}
-                    <option value="{{job.job_id}}" 
-                    {% if task and task.job_id == job.job_id %}selected{% endif %}>
-                        {{job.title}}
+                 <label for="job_id">Associated Project</label>
+                <select id="job_id" name="proposal_info" {% if action == 'edit' %}disabled{% endif %}>
+                    {% for project in projects %}
+                    <option value={{ project.job_id }}|{{ project.owner_email }} 
+                    {% if task and task.job_id == project.job_id %}selected{% endif %}>
+                        {{project.title}}
                     </option>
                     {% endfor %}
                 </select>
@@ -51,13 +51,13 @@
 
             <div>
                 <label>Deadline Datetime</label>
-                <input type="datetime-local" name="deadline_datetime" id="deadline_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}"/>
+                <input type="datetime-local" name="deadline_datetime" id="deadline_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}" {% if session.get('role') == 'Team Member' %} disabled {% endif %}/>
                 <p id="deadline_datetime_error" class="error"></p>
             </div>
             
             <div>
                 <label>Completed Datetime</label>
-                <input type="datetime-local" name="completed_datetime" id="completed_datetime" value="{{task.deadline_datetime if action=='edit' else '' }}"/>
+                <input type="datetime-local" name="completed_datetime" id="completed_datetime" value="{{task.completed_datetime if action=='edit' else '' }}"/>
                 <p id="completed_datetime_error" class="error"></p>
             </div>
 
@@ -67,9 +67,9 @@
             
             <div>
                 <label for="priority">Prirority</label>
-                <select id="priority" name="priority">
+                <select id="priority" name="priority" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>
                     <option value="Low" {% if task and task.priority == "Low" %}selected{% endif %}>Low</option>
-                    <option value="Medieum" {% if task and task.priority == "Mid" %}selected{% endif %}>Medieum</option>
+                    <option value="Mid" {% if task and task.priority == "Mid" %}selected{% endif %}>Mid</option>
                     <option value="High" {% if task and task.priority == "High" %}selected{% endif %}>High</option>
                 </select>
                 <p id="priority_error" class="error"></p>
@@ -89,10 +89,12 @@
         <div>
             <div>
                 <label>Description</label>
-                <textarea name="description" id="description">{{ task.description if action=='edit' else '' }}</textarea>
+                <textarea name="description" id="description" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>{{ task.description if action=='edit' else '' }}</textarea>
                 <p id="description_error" class="error"></p>
             </div>
-            
+             <input type="hidden" id="owner_email" name="owner_email" value="{{task.owner_email if action=='edit' else ''}}">
+            <input type="hidden" id="job_id" name="job_id" value="{{task.job_id if action=='edit' else ''}}">
+             <input type="hidden" id="created_datetime" name="created_datetime" value="{{task.created_datetime if action=='edit' else ''}}">
         </div>
 
         <div>

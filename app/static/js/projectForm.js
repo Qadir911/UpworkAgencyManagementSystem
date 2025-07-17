@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const fields = [
         'title',
         'description',
+      
     ]
 
     fields.forEach(field => {
@@ -23,7 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
         //getting form values
         const title = document.getElementById('title').value.trim();
         const description = document.getElementById('description').value.trim();
-
 
 
         const numberPatternRegex = /\d/;

@@ -41,8 +41,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
        
         const rating = parseFloat(client_rating_threshold);
-        if (isNaN(rating) || rating <= 0 || rating > 9.99) {
-            document.getElementById('client_rating_threshold_error').textContent = 'Client rating must be between 0 and 9.99';
+        if (isNaN(rating) || rating <= 0 || rating > 5.1) {
+            document.getElementById('client_rating_threshold_error').textContent = 'Client rating must be between 0 and 5';
             valid = false;
         }
         else{
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('max_budget_error').textContent = '';
         }
 
-         if(client_payment_history || parseFloat(client_payment_history) <= 0){
+         if( !isNaN(parseFloat(client_payment_history)) && parseFloat(client_payment_history) <= 0){
             document.getElementById('client_payment_history_error').textContent = 'Payment must not be less than 0';
             valid = false;
         }

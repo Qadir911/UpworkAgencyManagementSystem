@@ -8,14 +8,16 @@
     <div class="addSearch">
         <a href="{{ url_for('proposal_form', action='add') }}" class="buttonIcon">
             <i class="fa-regular fa-square-plus"></i>
+            Add Proposal
         </a>
-        <a href="{{ url_for('proposal_form', action='add') }}" class="buttonIcon">
+        
+         <button type="button" class="buttonIcon"
+            hx-post="{{ url_for('generate_proposals') }}"
+            hx-trigger="click"
+            hx-swap="none">
             Generate Proposals
-        </a>
-        <div class="search">
-            <img src="../static/images/search.png"/>
-            <input type="search" />
-        </div>
+        </button>
+       
     </div>
     
 </div>

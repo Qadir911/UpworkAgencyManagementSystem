@@ -5,16 +5,19 @@
     <div class="contentTitle">
         Task Management
     </div>
-    <div class="addSearch">
-        <a href=
-        "{{ url_for('task_form', action='add') }}" 
-        class="buttonIcon">
+    <div class="addSearch" {% if session.get('role') == 'Team Member' %} disabled {% endif %}>
+       {% if session.get('role') != 'Team Member' %}
+        <a href="{{ url_for('task_form', action='add') }}" class="buttonIcon">
             <i class="fa-regular fa-square-plus"></i>
+            Add Task
         </a>
-        <div class="search">
-            <img src="../static/images/search.png"/>
-            <input type="search" />
-        </div>
+        {% else %}
+            <a class="buttonIcon">
+                <i class="fa-regular fa-square-plus"></i>
+                Add Task
+            </a>
+        {% endif %}
+        
     </div>
     
 </div>
@@ -22,7 +25,6 @@
     <table>
         <thead>
             <tr>
-            <th>Job Id</th>
             <th>Assigned To</th>
             <th>Deadline Date</th>
             <th>Completed Date</th>
@@ -34,9 +36,6 @@
         <tbody>
             {% for task in tasks %}
             <tr>
-                <td>
-                    {{task.job_id}}
-                </td>
                 <td>
                     {{task.assigned_to_email}}
                 </td>

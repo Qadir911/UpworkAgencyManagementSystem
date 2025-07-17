@@ -19,4 +19,6 @@ from app.routes import dashboard
 from app.routes import budgetRules
 from app.routes import proposals
 from app.routes import powerBi
+from app.modules import gemini
+#from app.modules import web_cron
 

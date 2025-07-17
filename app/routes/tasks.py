@@ -1,8 +1,8 @@
-from flask import Flask, render_template, request,make_response,url_for
+from flask import Flask, render_template, request,make_response, session,url_for
 from app import app
 from app.auth_decorators import login_required, role_required
 from app.models.db import get_db_connection
-from app.services.taskServices import create_task,get_tasks,edit_task,get_task
+from app.services.taskServices import create_task,get_tasks,edit_task,get_task,get_tasks_by_email,edit_status
 from app.services.jobServices import get_job_by_id
 from app.services.userServices import get_user_by_role
 from app.services.projectServices import get_project_by_job_id
@@ -11,11 +11,18 @@ from datetime import datetime
 
 @app.route('/tasks',methods=["GET"])
 @login_required
-@role_required('Admin','Project Managers','Team Members')
+@role_required('Admin','Manager','Team Member')
 def tasks():
     try:
-        tasks = get_tasks()
-        print(tasks)
+        if session.get('role') == 'Admin' or session.get('role') == 'Project Managers':
+            tasks = get_tasks()
+            print(tasks)
+        else:
+            email = session.get('email')
+            if email != None:
+                tasks = get_tasks_by_email(email)
+            else:
+                tasks = []
         return render_template("tasks/tasks.html",tasks = tasks)
     except Exception as e:
         print("Error: ", e)
@@ -23,50 +30,48 @@ def tasks():
 
 @app.route('/task-form/<action>',methods=["GET"])
 @login_required
-@role_required('Admin','Project Managers','Team Members')
+@role_required('Admin','Manager','Team Member')
 def task_form(action):
 
     projects = get_projects()
+    if not projects:
+        print('projects not found')
+
     print(projects)
-    
-    jobs = []
-    for project in projects:
-        job = get_job_by_id(project["job_id"])
-        if job:
-            jobs.append(job)
-    print(jobs)      
+
     team = get_user_by_role()
-    
+    if not team:
+        print('teams not found')
     print(team)
     
     if action == 'add':
-        return render_template("tasks/taskForm.html",action=action,jobs=jobs,all_users = team)
+        return render_template("tasks/taskForm.html",action=action,projects=projects,all_users = team)
     elif action == 'edit':
 
         email = request.args.get('email')
         if not email:
-            return render_template('404.html')
+            print('email not found')
         
         job_id = request.args.get('job_id')
         if not job_id:
-            return render_template('404.html')
+            print('job id not found')
         
         created_datetime = request.args.get('created_datetime')
         if not created_datetime:
-            return render_template('404.html')
+            print('created_datetime not found')
         
         task = get_task(email,job_id,created_datetime)
         print(task)
 
         if not task:
-            return render_template('404.html')
+            print('task not found')
         
-        return render_template("tasks/taskForm.html",action=action,task = task,jobs=jobs,all_users = team)
+        return render_template("tasks/taskForm.html",action=action,task = task,projects = projects,all_users = team)
     
 
 @app.route('/submit-task/<action>',methods=["POST"])
 @login_required
-@role_required('Admin','Project Managers','Team Members')
+@role_required('Admin','Manager','Team Member')
 def submit_task(action):
     try:
         
@@ -81,21 +86,30 @@ def submit_task(action):
         'created_datetime': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         }
 
-        print(data,"data posted")
+        if data['completed_datetime'] =='':
+            data['completed_datetime'] = None
 
-        ##project = get_project_by_job_id(data['job_id'])
-        ##if project is None:
-            ##return render_template("404.html")
-        ##data['owner_email'] = project['owner_email']
+        proposal_info = request.form.get('proposal_info') 
+        if proposal_info:
+            data['job_id'], data['owner_email'] = proposal_info.split('|')
+
+        print(data,"formdata")
 
         if action=='add':
             create_task(data)
         elif action=='edit':
-            edit_task(data)
+            data['created_datetime'] = request.form.get('created_datetime')
+            data['owner_email'] = request.form.get('owner_email')
+            data['job_id'] = request.form.get('job_id')
+            role = session.get('role')
+            if role == 'Admin' or role=='Manager':
+                edit_task(data)
+            else:
+                edit_status(data)
         else:
             return render_template('404.html')
 
-        response = make_response('',204)
+        response = make_response('',201)
         response.headers['HX-Redirect'] = url_for('tasks')
         return response
     except Exception as e:
