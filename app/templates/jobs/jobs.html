@@ -47,6 +47,11 @@
                     {{job.created_at}}
                 </td>
                 <td>
+                    <button class="button">
+                        Generate Proposal
+                    </button>
+                </td>
+                <td>
                     <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">
                        <i class="fa-regular fa-pen-to-square"></i>
                     </a>

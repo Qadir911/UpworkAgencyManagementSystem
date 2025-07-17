@@ -25,8 +25,10 @@
     <table>
         <thead>
             <tr>
-            <th>Owner Email</th>
+            <th>Job Title</th>
+            <th>Proposal Owner</th>
             <th>Date</th>
+            <th>Acceptance Status</th>
             <th>Edit</th>
             <th>Delete</th>
         </tr>
@@ -35,10 +37,16 @@
             {% for proposal in proposals%}
             <tr>
                 <td>
+                    {{proposal.title}}
+                </td>
+                <td>
                     {{proposal.owner_email}}
                 </td>
                 <td>
                     {{proposal.date}}
+                </td>
+                <td>
+                    {{proposal.acceptance_status}}
                 </td>
                 <td>
                     <a href="{{ url_for('proposal_form', action='edit') }}?owner_email={{ proposal.owner_email }}&job_id={{ proposal.job_id }}" class="buttonIcon">

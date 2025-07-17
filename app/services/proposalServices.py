@@ -60,7 +60,7 @@ def get_proposals():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM proposal Where deleted = 'No'"
+        get_query = "Select p.owner_email, p.date, p.job_id,p.acceptance_status, j.title FROM proposal p Join Jobs j on p.job_id = j.job_id Where p.deleted = 'No' ORDER BY date DESC"
 
         cursor.execute(get_query)
         rows = cursor.fetchall()
