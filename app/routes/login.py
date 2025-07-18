@@ -26,3 +26,9 @@ def logout():
     session.clear()  # Clears all session data
     return redirect(url_for('login'))
 
+@app.route('/change-password', methods=['GET', 'POST'])
+def change_password():
+    if request.method == 'POST':
+        # Validate and update password logic here
+        pass
+    return render_template('change_password.html')
