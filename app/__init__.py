@@ -22,5 +22,5 @@ from app.routes import powerBi
 from app.routes import projectHistory
 from app.modules import gemini
 from app.modules import email
-#from app.modules import web_cron
-
+from app.modules import web_cron
+from app.routes import changePassword

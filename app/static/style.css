@@ -209,7 +209,7 @@ body {
 .mainTable table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0 25px;
+    border-spacing:  15px 25px;
     text-align: left;
 }
 
@@ -219,7 +219,7 @@ body {
 }
 
 .mainTable table tbody tr:nth-child(even) {
-    background-color: whitesmoke;
+    
 }
 
 .mainTable td {

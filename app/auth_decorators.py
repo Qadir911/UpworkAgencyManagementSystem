@@ -25,7 +25,7 @@ def role_required(*allowed_roles):
             if user_role == 'Admin':
                 return redirect(url_for('users'))
             elif user_role == 'Manager':
-                return redirect(url_for('tasks'))
+                return redirect(url_for('projects'))
             elif user_role == 'Team Member':
                 return redirect(url_for('tasks'))
             else:

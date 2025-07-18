@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded',function(){
     const form = document.querySelector('form');
     const fields = [
          'skill_version',
-         'proficiency',
     ]
 
     fields.forEach(field=>{
@@ -23,7 +22,6 @@ document.addEventListener('DOMContentLoaded',function(){
         //getting form values
 
         const skill_version = document.getElementById('skill_version').value.trim();
-        const proficiency = document.getElementById('proficiency').value.trim();
 
         //skill_version validation
         if(skill_version == ''){
@@ -34,14 +32,7 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('skill_version_error').textContent = '';
         }
 
-      
-        if(proficiency == ''){
-            document.getElementById('proficiency_error').textContent = 'Proficiency is required';
-            valid = false;
-        }
-        else{
-            document.getElementById('proficiency_error').textContent = '';
-        }
+    
 
         console.log(valid,"valid");
         if(!valid){

@@ -8,35 +8,28 @@ def create_rule(data):
         insert_query = """
             INSERT INTO budget_rules (
                 client_rating_threshold,
-                connects,
                 min_hourly_rate,
                 max_budget,
-                category,
-                client_type,
+
                 status,
                 billing_type,
                 expected_by,
+
                 expertise_level,
-                client_payment_verification,
-                client_payment_history,
-                skills_required
-            ) VALUES (%s, %s, %s,%s, %s, %s,%s,%s,%s, %s, %s,%s,%s)
+                client_payment_verification
+                
+            ) VALUES (%s, %s, %s,%s, %s, %s,%s,%s)
         """
 
         cursor.execute(insert_query, (
             data['client_rating_threshold'], 
-            data['connects'],
             data['min_hourly_rate'],
             data['max_budget'], 
-            data['category'],
-            data['client_type'],
             data['status'],
             data['billing_type'],
             data['expected_by'] if data['expected_by'] else None,
             data['expertise_level'],
             data['client_payment_verification'], 
-            data['client_payment_history'],
-            data['skills_required']
             
         ))
         connection.commit()
@@ -59,35 +52,27 @@ def edit_rule(data,rule_id):
                 UPDATE budget_rules 
                 SET
                 client_rating_threshold = %s,
-                connects = %s,
                 min_hourly_rate = %s,
                 max_budget = %s,
-                category = %s,
-                client_type = %s,
+                
                 status = %s,
                 billing_type = %s,
                 expected_by = %s,
                 expertise_level = %s,
-                client_payment_verification = %s,
-                client_payment_history = %s,
-                skills_required = %s
+                client_payment_verification = %s
+              
                 WHERE rule_id = %s
             """
         print(data)
         cursor.execute(update_query, (
             data['client_rating_threshold'], 
-            data['connects'],
             data['min_hourly_rate'],
             data['max_budget'], 
-            data['category'],
-            data['client_type'],
             data['status'],
             data['billing_type'],
              data['expected_by'] if data['expected_by'] else None,
             data['expertise_level'],
             data['client_payment_verification'], 
-            data['client_payment_history'],
-            data['skills_required'],
             rule_id
         ))
         connection.commit()
@@ -102,7 +87,7 @@ def get_rules():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM budget_rules"
+        get_query = "Select * FROM budget_rules  ORDER BY rule_id DESC"
 
         cursor.execute(get_query)
         rows = cursor.fetchall()

@@ -70,7 +70,7 @@ def get_users():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = "Select * FROM User"
+        get_query = "Select * FROM User WHERE email IN (SELECT user_email from relationships Where status = 'Active')"
 
         cursor.execute(get_query)
         rows = cursor.fetchall()
@@ -152,6 +152,30 @@ def get_user_by_role():
         return users
     except Exception as e:
         print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def edit_password(email,password):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE user 
+                SET 
+                password = %s
+                WHERE email = %s
+            """
+        
+        cursor.execute(update_query, (
+           password,
+           email
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating user into DB:", e)
     finally:
         cursor.close()
         connection.close()

@@ -79,8 +79,8 @@ def get_tasks():
         get_query = """Select t.owner_email, t.job_id, t.created_datetime, t.deadline_datetime, 
         t.status, t.priority, t.description, p.title , u.first_name, u.last_name
         FROM tasks t 
-        JOIN Project p on p.owner_email = t.owner_email and p.job_id = t.job_id 
-        JOIN user u on u.email = t.assigned_to_email WHERE t.deleted = 'No' """
+        JOIN project p on p.owner_email = t.owner_email and p.job_id = t.job_id 
+        JOIN user u on u.email = t.assigned_to_email WHERE t.deleted = 'No' ORDER BY t.deadline_datetime  ASC """
 
         cursor.execute(get_query)
         rows = cursor.fetchall()
@@ -203,13 +203,17 @@ def get_tasks_per_project(owner_email,job_id):
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        get_query = """Select t.priority, t.status, t.deadline_datetime, p.title , u.first_name, u.last_name
-        FROM tasks t 
-        JOIN project p on p.owner_email = t.owner_email and p.job_id = t.job_id
-        JOIN user u on u.email = t.assigned_to_email
-        WHERE t.owner_email = %s and t.job_id = %s ORDER BY deadline_datetime ASC WHERE t.deleted = 'No'"""
-
-        cursor.execute(get_query,(owner_email,job_id))
+        get_query = """
+            SELECT t.priority, t.description, t.status, t.deadline_datetime, p.title, u.first_name, u.last_name
+            FROM tasks t 
+            JOIN project p ON p.owner_email = t.owner_email AND p.job_id = t.job_id
+            JOIN user u ON u.email = t.assigned_to_email
+            WHERE t.owner_email = %s 
+            AND t.job_id = %s 
+            AND t.deleted = %s
+            ORDER BY t.deadline_datetime ASC
+            """
+        cursor.execute(get_query,(owner_email,job_id,'No'))
         rows = cursor.fetchall()
 
         column_names = []

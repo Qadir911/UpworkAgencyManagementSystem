@@ -1,9 +1,9 @@
-from flask import make_response, request, session
+from flask import make_response, request, session, url_for
 from google import genai
 from dotenv import load_dotenv
 import os
-from app.services.jobServices import get_jobs
-from app.services.proposalServices import create_proposal
+from app.services.jobServices import get_jobs,get_job_by_id,set_proposal_status
+from app.services.proposalServices import create_proposal,get_proposal_by_email,edit_proposal
 from datetime import datetime
 from app import app
 # The client gets the API key from the environment variable `GEMINI_API_KEY`.
@@ -16,16 +16,21 @@ api_key = os.environ.get('GEMINI_KEY')
 def generate_proposals():
     client = genai.Client(api_key=api_key)
     print(f"Current working directory: {os.getcwd()}")
+
+    job_id = request.form.get('job_id')
+
+    job = get_job_by_id(job_id)
+    found_proposal=get_proposal_by_email(session.get('email'),job_id,'No')
+
     try:
+
         with open('./app/modules/resume.txt') as f:
             profile = f.read()
     except FileNotFoundError:
         print("Error: resume.txt file not found.")
         profile = ""
 
-    jobs = get_jobs()
-    for job in jobs:
-        prompt = f"""
+    prompt = f"""
         I am an upwork freelancer. I have found a good opprotunity.
         My profile is given below: {profile}
 
@@ -41,21 +46,32 @@ def generate_proposals():
         """
 
 
-        response = client.models.generate_content(
-            model="gemini-2.5-flash", contents=prompt
-        )
-        print(response.text)
-        data={
-            'owner_email' : session.get('email'),
-            'job_id' : job['job_id'],
-            'date': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-            'content':response.text,
-            'acceptance_status':'Pending',
-            'deleted' : 'No'
-            }
-        try:
-            create_proposal(data)
-        except Exception as e:
-            print(e)
+    response = client.models.generate_content(
+        model="gemini-2.5-flash", contents=prompt
+    )
+    print(response.text)
+    data={
+        'owner_email' : session.get('email'),
+        'job_id' : job['job_id'],
+        'date': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'content':response.text,
+        'acceptance_status':'Pending',
+        'deleted' : 'No'
+        }
+    try:
+        if not found_proposal:
+            response = create_proposal(data)
+            if response.status == 200:
+                set_proposal_status(job_id,"Yes")
+        else:
+            response = edit_proposal(data)
+            if response.status == 200:
+                set_proposal_status(job_id,"No")
+        
+    except Exception as e:
+        print(e)
+    response = make_response('',204)
+    response.headers['HX-Redirect'] = url_for('proposals')
+    return response
 
 

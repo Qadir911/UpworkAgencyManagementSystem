@@ -13,10 +13,8 @@
         <thead>
             <tr>
             <th>Title</th>
-            <th>Stage</th>
-            <th>Status</th>
-            <th>Deadline</th>
-
+            <th>Acceptance </th>
+            <th>Link</th>
         </tr>
         </thead>
         <tbody>
@@ -25,15 +23,14 @@
                 <td>
                     {{job.title}}
                 </td>
+
                 <td>
-                    {{job.stage}}
+                    {{job.acceptance_status}}
                 </td>
                 <td>
-                    {{job.status}}
+                     <a href="{{ job.link }}" target="_blank" class="link">{{ job.link }}</a>
                 </td>
-                 <td>
-                    {{job.deadline}}
-                </td>
+                
             </tr>
             {% endfor %}
         </tbody>

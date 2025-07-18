@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',function(){
         }
 
         //hourly_rate validation
-        if(parseFloat(hourly_rate) <=0){
+        if(hourly_rate && parseFloat(hourly_rate) <=0){
             document.getElementById('hourly_rate_error').textContent = 'Hourly rate is required';
             valid = false;
         }
@@ -156,12 +156,10 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('role_error').textContent = '';
         }
 
-        if(password==''){
+        const passwordInput = document.getElementById('password');
+        if (passwordInput && passwordInput.offsetParent !== null && passwordInput.value.trim() === '') {
             document.getElementById('password_error').textContent = 'Password is required';
             valid = false;
-        }
-        else{
-            document.getElementById('password_error').textContent = '';
         }
 
 

@@ -217,18 +217,24 @@ def get_active_jobs():
 
 
 def save_filtered_jobs_to_db(filtered_jobs):
+    print(f"Number of jobs to save: {len(filtered_jobs)}")
     for job in filtered_jobs:
         try:
+            skills = job.get('skills_required', [])
+            if not isinstance(skills, list):
+                skills = [skills]
+            skills_requested = ', '.join(skills)
+
             job_data = {
                 'job_id': str(uuid.uuid4()),
                 'title': job.get('title', ''),
                 'description': job.get('job_description', ''),
-                'date_posted': job.get('date_posted',''),   
-                'skills_requested': ', '.join(job.get('skills_required', [])),
+                'date_posted': job.get('date_posted') or None,   
+                'skills_requested': skills_requested,
                 'expected_earning': parse_budget(job.get('max_budget', '')),
                 'expected_cost': None, 
                 'client_rating': job.get('client_rating_threshold', 0),
-                'feasibility_score': 0,
+                'feasibility_score': job.get('feasibility_score', 0),
                 'link': job.get('link',''),
                 'status': 'Active',
                 'acceptance_status' : 'Pending',
@@ -277,6 +283,32 @@ def delete_job(id):
         cursor.execute(update_query, (
             'Yes',
             id
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating job into DB:", e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def set_proposal_status(job_id,status):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE jobs
+                SET 
+                proposal_generated = %s
+                WHERE job_id = %s
+            """
+        
+
+        cursor.execute(update_query, (
+           status,
+           job_id
+
         ))
         connection.commit()
     except Exception as e:

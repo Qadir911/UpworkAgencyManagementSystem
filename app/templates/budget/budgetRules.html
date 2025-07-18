@@ -3,7 +3,7 @@
 {% block content %}
 <div class="contentHeader">
     <div class="contentTitle">
-        Budget Rules Management
+        Rule Management
     </div>
     <div class="addSearch">
         <a href="{{ url_for('budget_rules_form', action='add') }}" class="buttonIcon">
@@ -18,11 +18,9 @@
     <table>
         <thead>
             <tr>
+            <th>Id</th>
             <th>Max Budget</th>
-            <th>Min Hourly Rate</th>
-            <th>Client Type</th>
             <th>Client Rating</th>
-            <th>Connects</th>
             <th>Billing Type</th>
             <th>Edit</th>
         </tr>
@@ -31,20 +29,16 @@
             {% for rule in rules%}
             <tr>
                 <td>
+                    {{rule.rule_id}}
+                </td>
+                <td>
                     {{rule.max_budget}}
                 </td>
-                <td>
-                    {{rule.min_hourly_rate}}
-                </td>
-                <td>
-                    {{rule.client_type}}
-                </td>
+        
                 <td>
                     {{rule.client_rating_threshold}}
                 </td>
-                <td>
-                    {{rule.connects}}
-                </td>
+               
                 <td>
                     {{rule.billing_type}}
                 </td>

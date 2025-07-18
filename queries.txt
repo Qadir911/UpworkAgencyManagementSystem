@@ -86,3 +86,27 @@ ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
 
 ALTER TABLE tasks
 ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
+
+ALTER TABLE user_skills
+DROP COLUMN proficiency;
+
+ALTER TABLE user
+ADD COLUMN status VARCHAR(100) DEFAULT 'Active';
+
+ALTER TABLE user_skills
+ADD COLUMN deleted VARCHAR(100) DEFAULT 'No';
+
+ALTER TABLE budget_rules
+DROP COLUMN category;
+
+ALTER TABLE budget_rules
+DROP COLUMN client_type;
+
+ALTER TABLE budget_rules
+DROP COLUMN skills_required;
+
+ALTER TABLE budget_rules
+DROP COLUMN client_payment_history;
+
+ALTER TABLE budget_rules
+DROP COLUMN connects;

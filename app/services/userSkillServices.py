@@ -7,12 +7,12 @@ def create_skill(data):
 
         insert_query = """
             INSERT INTO user_skills (
-                email, skill_version, proficiency
-            ) VALUES (%s, %s, %s)
+                email, skill_version
+            ) VALUES (%s, %s)
         """
 
         cursor.execute(insert_query, (
-            data['email'], data['skill_version'], data['proficiency']
+            data['email'], data['skill_version']
         ))
         connection.commit()
 
@@ -23,41 +23,14 @@ def create_skill(data):
         cursor.close()
         connection.close()
 
-def edit_skill(data):
-    try:
-        connection = get_db_connection()
-        cursor = connection.cursor()
-
-        print(data)
-
-        update_query = """
-                UPDATE user_skills 
-                SET skill_version = %s,
-                    proficiency = %s
-                WHERE skill_version = %s and email = %s
-            """
-        
-        cursor.execute(update_query, ( 
-            data['skill_version'],
-            data['proficiency'],
-            data['skill_version'],
-            data['email']
-        ))
-        connection.commit()
-    except Exception as e:
-        print("Error updating skill into DB:", e)
-    finally:
-        cursor.close()
-        connection.close()
-
 
 def get_skill_by_email(email):
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        query = "SELECT * FROM user_skills  WHERE email = %s"
-        cursor.execute(query, (email,))
+        query = "SELECT * FROM user_skills  WHERE email = %s and deleted = %s "
+        cursor.execute(query, (email,'No'))
 
         rows = cursor.fetchall()
 
@@ -107,6 +80,32 @@ def get_skill_by_email_and_version(email,version):
     
     except Exception as e:
         print("Error fetching data from DB: ",e)
+    finally:
+        cursor.close()
+        connection.close()
+
+
+def delete_user_skill(owner_email,skill_version,deleted):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+
+        update_query = """
+                UPDATE user_skills 
+                SET deleted = %s
+                WHERE email = %s and skill_version = %s
+            """
+        
+        cursor.execute(update_query, ( 
+
+            deleted,
+            owner_email,
+            skill_version
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating skill into DB:", e)
     finally:
         cursor.close()
         connection.close()

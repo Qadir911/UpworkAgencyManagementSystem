@@ -17,6 +17,8 @@ def tasks():
         if session.get('role') == 'Admin' or session.get('role') == 'Project Managers':
             tasks = get_tasks()
             print(tasks)
+            if not tasks:
+                tasks = []
         else:
             email = session.get('email')
             if email != None:
