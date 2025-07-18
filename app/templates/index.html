@@ -13,7 +13,9 @@
 <body>
     <div class="sidebar">
         <div class="logo">
-    <img src="{{ url_for('static', filename='images/logo1.png') }}" alt="Logo" class="logo-img">
+     <a href="{{ url_for('active_jobs') }}">
+        <img src="{{ url_for('static', filename='images/logo1.png') }}" alt="Logo" class="logo-img">
+    </a>
 </div>
         <div class="menu">
             <ul>
@@ -83,7 +85,9 @@
     <div class="content">
         <div class="navbar">
             <div class="navbarTitle">
-                <h3>Agency Management System</h3>
+                 <a href="{{ url_for('active_jobs') }}" style="text-decoration: none; color: inherit;">
+        <h3>Agency Management System</h3>
+    </a>
             </div>
 <div class="userMenu">
     <img src="../static/images/user-male.png" id="userIcon" />
