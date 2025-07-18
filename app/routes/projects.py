@@ -10,7 +10,7 @@ from datetime import datetime
 
 @app.route('/projects',methods=["GET"])
 @login_required
-@role_required('Admin')
+@role_required('Admin','Manager')
 def projects():
     try:
         projects = get_projects()
@@ -22,7 +22,7 @@ def projects():
 
 @app.route('/project-form/<action>',methods=["GET"])
 @login_required
-@role_required('Admin')
+@role_required('Admin','Manager')
 def project_form(action):
 
     proposals = get_accepted_proposals('Accepted')
@@ -103,7 +103,7 @@ def project_form(action):
     
 @app.route('/submit-project/<action>',methods=["POST"])
 @login_required
-@role_required('Admin')
+@role_required('Admin','Manager')
 def submit_project(action):
     try:
         data={
@@ -147,7 +147,7 @@ def submit_project(action):
 
 @app.route('/delete-project',methods=["POST"])
 @login_required
-@role_required('Admin')
+@role_required('Admin','Manager')
 def delete_project_route():
     try:
         data={
@@ -170,7 +170,7 @@ def delete_project_route():
 
 @app.route('/project-tasks',methods=["GET"])
 @login_required
-@role_required('Admin')
+@role_required('Admin','Manager')
 def project_tasks():
     try:
         owner_email = request.args.get('owner_email')

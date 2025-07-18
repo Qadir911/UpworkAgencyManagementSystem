@@ -25,35 +25,28 @@
             </div>
 
             <div>
-                <label>Connects Required</label>
-                <input type="number" name="connects" id="connects" value="{{ rule.connects if action=='edit' else '' }}"/>
-                <p id="connects_error" class="error"></p>
-            </div>
+             <label>Only Get Jobs From Clients With Verified Payments</label>
+            <select id="client_payment_verification" name="client_payment_verification">
+
+                <option value="Yes" {% if rule and project_duration == "Yes" %}selected{% endif %}>Yes</option>
+                <option value="No" {% if rule and project_duration == "No" %}selected{% endif %}>No</option>
+
+            </select>
+            <p id="client_payment_verification_error" class="error"></p>
+           </div>
+          
         </div>
+
 
         <div>
             <div>
-                <label>Category</label>
-                <input type="text" name="category" id="category" value="{{rule.category if action=='edit' else '' }}"/>
-                <p id="category_error" class="error"></p>
-            </div>
-            
-            <div>
-                <label>Client Type</label>
-                <input type="text" name="client_type" id="client_type" value="{{rule.client_type if action=='edit' else '' }}"/>
-                <p id="client_type_error" class="error"></p>
-            </div>
-            
-        </div>
-        <div>
-            <div>
-                <label>Minimum Hourly Rate</label>
+                <label>Minimum Hourly Rate USD</label>
                 <input type="number" step=".01" name="min_hourly_rate" id="min_hourly_rate" value="{{rule.min_hourly_rate if action=='edit' else '' }}"/>
                 <p id="min_hourly_rate_error" class="error"></p>
             </div>
             
             <div>
-                <label>Maximum Budget</label>
+                <label>Maximum Budget USD</label>
                 <input type="number" step=".01" name="max_budget" id="max_budget" value="{{rule.max_budget if action=='edit' else '' }}"/>
                 <p id="max_budget_error" class="error"></p>
             </div>
@@ -61,31 +54,15 @@
         </div>
 
         <div>
-            <div>
-                <label for="status">Status</label>
-                <select id="status" name="status">
-                    <option value="Active" {% if rule and rule.status == "Active" %}selected{% endif %}>Active</option>
-                    <option value="Inactive" {% if rule and rule.status == "Inactive" %}selected{% endif %}>Inactive</option>
-                </select>
-                <p id="status_error" class="error"></p>
-            </div>
+           
 
             <div>
                 <label for="billing_type">Billing Type</label>
                 <select id="billing_type" name="billing_type">
-                    <option value="Hourly" {% if rule and rule.status == "Hourly" %}selected{% endif %}>Hourly</option>
-                    <option value="Fixed per Project" {% if rule and rule.status == "Fixed per Project" %}selected{% endif %}>Fixed Per Project</option>
+                    <option value="Hourly" {% if rule and rule.billing_type== "Hourly" %}selected{% endif %}>Hourly</option>
+                    <option value="Fixed per Project" {% if rule and  rule.billing_type == "Fixed per Project" %}selected{% endif %}>Fixed Per Project</option>
                 </select>
                 <p id="billing_type_error" class="error"></p>
-            </div>
-             
-        </div>
-
-        <div>
-            <div>
-                <label>Expected By - Date</label>
-                <input type="date" id="expected_by" name="expected_by"/>
-                <p id="expected_by" class="error"></p>
             </div>
 
             <div>
@@ -98,41 +75,31 @@
                 <p id="expertise_level_error" class="error"></p>
             </div>
 
+             
         </div>
 
         <div>
-           <div>
-             <label>Only Get Jobs From Clients With Verified Payments</label>
-            <select id="client_payment_verification" name="client_payment_verification">
-
-                <option value="Yes" {% if rule and project_duration == "Yes" %}selected{% endif %}>Yes</option>
-                <option value="No" {% if rule and project_duration == "No" %}selected{% endif %}>No</option>
-
-            </select>
-            <p id="client_payment_verification_error" class="error"></p>
-           </div>
-
-           <div>
-                <label>Total Amount Spent By the Client</label>
-                <input type="number" name="client_payment_history" id="client_payment_history" value="{{ rule.client_payment_history if action=='edit' else '' }}"/>
-                <p id="client_payment_history_error" class="error"></p>
-            </div>
-        </div>
-
-        
-
-        <div>
-
             <div>
-                <label>Skills Required</label>
-                 <textarea name="skills_required" id="skills_required">{{ rule.skills_required if action=='edit' else '' }}</textarea>
-                <p id="skills_required" class="error"></p>
+                <label>Expected By - Date</label>
+                <input type="date" id="expected_by" name="expected_by"/>
+                <p id="expected_by" class="error"></p>
             </div>
+
+             <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Active" {% if rule and rule.status == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if rule and rule.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+                <p id="status_error" class="error"></p>
+            </div>
+
             
         </div>
 
+
         <div>
-            <button class="button" type="submit">Submit</button>
+            <button class="button" type="submit">Save</button>
         </div>
     </form>
 </div>

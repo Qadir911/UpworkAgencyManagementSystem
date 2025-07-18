@@ -10,6 +10,13 @@
             <i class="fa-regular fa-square-plus"></i>
             Add Job
         </a>
+
+         <a href="#" class="buttonIcon"
+            hx-post="{{ url_for('scrape') }}"
+            hx-trigger="click"
+        >
+                Scrape Jobs
+        </a>
         
     </div>
     
@@ -52,7 +59,12 @@
                     {{job.created_at}}
                 </td>
                 <td>
-                    <a href="{{ url_for('job_form', action='edit') }}?job_id={{ job.job_id }}" class="buttonIcon">
+                    <a href="#" class="buttonIcon"
+                        hx-post="{{ url_for('generate_proposals') }}"
+                        hx-trigger="click"
+                        hx-swap="none"
+                        hx-vals='{"job_id": "{{job.job_id}}"}'
+                        >
                        <i class="fa-regular fa-pen-to-square"></i>
                     </a>
                 </td>

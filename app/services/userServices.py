@@ -155,3 +155,27 @@ def get_user_by_role():
     finally:
         cursor.close()
         connection.close()
+
+
+def edit_password(email,password):
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        update_query = """
+                UPDATE user 
+                SET 
+                password = %s
+                WHERE email = %s
+            """
+        
+        cursor.execute(update_query, (
+           password,
+           email
+        ))
+        connection.commit()
+    except Exception as e:
+        print("Error updating user into DB:", e)
+    finally:
+        cursor.close()
+        connection.close()

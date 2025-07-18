@@ -1,3 +1,5 @@
+from flask import make_response, url_for
+from app import app
 import undetected_chromedriver as uc
 
 from selenium.webdriver.support.ui import WebDriverWait
@@ -17,7 +19,7 @@ from app.services.jobServices import save_filtered_jobs_to_db
 
 load_dotenv()
 
-def scrape():
+def scraper():
     options = uc.ChromeOptions()
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-blink-features=AutomationControlled")
@@ -56,7 +58,7 @@ def scrape():
 
     #driver.get("https://www.upwork.com/nx/jobs/search/")
 
-    """email_path  = "//input[@id='login_username']"
+    email_path  = "//input[@id='login_username']"
     continue_button_path = "//button[@id='login_password_continue']"
     password_path  = "//input[@id='login_password']"
     login_button_path = "//button[@id='login_control_continue']"
@@ -101,7 +103,7 @@ def scrape():
         driver.quit()
         exit()
 
-    time.sleep(10)"""
+    time.sleep(10)
 
 
     feed = EC.visibility_of_element_located((By.XPATH,"//div[@class='air3-card-sections feeds-card px-md-0 py-md-0 px-4x pt-5x pb-7x my-5']"))
@@ -315,15 +317,15 @@ def filter_acc_to_rules(jobs):
                 else:
                     expertise_level_rule_approved = True
 
-                if rule['skills_required']:
-                    for skill in jobs_extracted["skills_required"]:
-                        if skill.lower() in rule['skills_required'].lower():
-                            skills_required_approved = True
-                            break
-                else:
-                    skills_required_approved = True
+                # if rule['skills_required']:
+                #     for skill in jobs_extracted["skills_required"]:
+                #         if skill.lower() in rule['skills_required'].lower():
+                #             skills_required_approved = True
+                #             break
+                # else:
+                #     skills_required_approved = True
                 
-                if skills_required_approved and expertise_level_rule_approved and client_payment_verification_approved and client_rating_threshold_approved  and max_budget_approved  and billing_type_approved:
+                if expertise_level_rule_approved and client_payment_verification_approved and client_rating_threshold_approved  and max_budget_approved  and billing_type_approved:
                     filtered_jobs.append(jobs_extracted)
                     break
 
@@ -332,13 +334,19 @@ def filter_acc_to_rules(jobs):
     print(filtered_jobs)
     return filtered_jobs
 
-jobs = scrape()
-print(jobs)
-"""filtered_jobs = filter_acc_to_rules(jobs)
+@app.route('/scrpae',methods = ['POST'])
+def scrape():
+    jobs = scraper()
+    print(jobs)
+
+    filtered_jobs = filter_acc_to_rules(jobs)
 
 
-try:
-    save_filtered_jobs_to_db(filtered_jobs)
+    try:
+        save_filtered_jobs_to_db(filtered_jobs)
 
-except Exception as e:
-    print(e)"""
+        response = make_response('',204)
+        response.headers['HX-Redirect'] = url_for('jobs')
+        return response
+    except Exception as e:
+        print(e)
