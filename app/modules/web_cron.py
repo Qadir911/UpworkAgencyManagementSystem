@@ -335,7 +335,7 @@ def filter_acc_to_rules(jobs):
                 #             break
                 # else:
                 #     skills_required_approved = True
-                jobs_extracted['feasibility Score'] = score
+                jobs_extracted['feasibility_score'] = score
                 if score>2:
                     filtered_jobs.append(jobs_extracted)
                     break
