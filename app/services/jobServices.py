@@ -234,7 +234,7 @@ def save_filtered_jobs_to_db(filtered_jobs):
                 'expected_earning': parse_budget(job.get('max_budget', '')),
                 'expected_cost': None, 
                 'client_rating': job.get('client_rating_threshold', 0),
-                'feasibility_score': 0,
+                'feasibility_score': job.get('feasibility_score', 0),
                 'link': job.get('link',''),
                 'status': 'Active',
                 'acceptance_status' : 'Pending',

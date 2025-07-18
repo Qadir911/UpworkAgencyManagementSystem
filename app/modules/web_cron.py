@@ -276,46 +276,57 @@ def filter_acc_to_rules(jobs):
             client_rating_threshold_approved = False
             billing_type_approved= False
             client_payment_verification_approved = False
-            skills_required_approved = False
             expertise_level_rule_approved = False
 
             for rule in rules:
+                score = 0
                 max_budget_str = jobs_extracted.get("max_budget", "").replace("$", "").replace(",", "").strip()
                 max_budget = float(max_budget_str) if max_budget_str else 0.0
                 if rule['max_budget'] != None:
                     if rule['max_budget'] <= max_budget:
+                        score+=1
                         max_budget_approved = True
                 else:
                     max_budget_approved = True
+                    score+=1
 
                 if rule['client_rating_threshold'] != None:
                     extracted_rating = float(jobs_extracted.get("client_rating_threshold", 0))
                     if rule['client_rating_threshold' ]<= extracted_rating:
                         client_rating_threshold_approved = True
+                        score+=1
                 else:
                     client_rating_threshold_approved = True
+                    score+=1
 
 
                 if rule['client_payment_verification'] != None:
                     if rule['client_payment_verification'] == 'Yes' and jobs_extracted["payment_verification_status"] == 'Payment verified':
                         client_payment_verification_approved = True
+                        score+=1
                     if rule['client_payment_verification']== 'No' and jobs_extracted["payment_verification_status"] == 'Payment unverified':
                         client_payment_verification_approved = True
+                        score+=1
                 else:
                     client_payment_verification_approved = True
+                    score+=1
 
                 if rule["billing_type"] != None:
                     if  jobs_extracted["billing_type"].lower() in rule['billing_type'].lower():
                         billing_type_approved = True
+                        score+=1
                 else:
                     billing_type_approved = True
+                    score+=1
 
                 
                 if rule['expertise_level'] != None:
                     if  jobs_extracted["expertise_level"].lower() in rule['expertise_level'].lower():
                         expertise_level_rule_approved = True
+                        score+=1
                 else:
                     expertise_level_rule_approved = True
+                    score+=1
 
                 # if rule['skills_required']:
                 #     for skill in jobs_extracted["skills_required"]:
@@ -324,8 +335,8 @@ def filter_acc_to_rules(jobs):
                 #             break
                 # else:
                 #     skills_required_approved = True
-                
-                if expertise_level_rule_approved and client_payment_verification_approved and client_rating_threshold_approved  and max_budget_approved  and billing_type_approved:
+                jobs_extracted['feasibility Score'] = score
+                if score>2:
                     filtered_jobs.append(jobs_extracted)
                     break
 

@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded',function(){
             document.getElementById('feasibility_score_error').textContent = 'Feasibility score is required';
             valid = false;
         }
-        else if( feasibility_score<0){
+        else if( feasibility_score<0 || feasibility_score>5){
             document.getElementById('feasibility_score_error').textContent = 'Feasibility score should not be less than 0';
             valid = false;
         }
